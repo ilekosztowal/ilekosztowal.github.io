@@ -221,6 +221,8 @@ const okUrl=u=>typeof u==='string'&&(u.startsWith('https://')||u.startsWith('/_b
 const slug=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l').replace(/Ł/g,'L').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const KRAJ={'Polska':['FSO','FSM','Lublin','Honker'],'Niemcy':['Audi','BMW','Mercedes-Benz','Opel','Volkswagen','Porsche','Ford'],'Francja':['Citroën','Peugeot','Renault'],'Włochy':['Fiat','Alfa Romeo','Lancia'],'Hiszpania':['Seat'],'Czechy':['Škoda'],'Wielka Brytania':['Rover','MG','Jaguar','Land Rover'],'Szwecja':['Saab','Volvo'],'Japonia':['Honda','Mazda','Mitsubishi','Nissan','Subaru','Suzuki','Toyota','Daihatsu','Lexus','Isuzu'],'Korea':['Daewoo','Hyundai','Kia'],'USA':['Chrysler','Jeep','Cadillac','Chevrolet','Pontiac'],'Rosja':['Łada'],'Ukraina':['ZAZ'],'Rumunia':['Oltcit','Dacia','Aro'],'Indie':['Maruti-Suzuki']};
 const FLAG={'Polska':'linear-gradient(#fff 50%,#dc143c 50%)','Niemcy':'linear-gradient(#111 33%,#dd0000 33% 66%,#ffce00 66%)','Francja':'linear-gradient(#0055a4 33%,#fff 33% 66%,#ef4135 66%)','Włochy':'linear-gradient(#009246 33%,#fff 33% 66%,#ce2b37 66%)','Hiszpania':'linear-gradient(#aa151b 25%,#f1bf00 25% 75%,#aa151b 75%)','Czechy':'linear-gradient(#fff 50%,#d7141a 50%)','Wielka Brytania':'linear-gradient(#012169 33%,#c8102e 33% 66%,#012169 66%)','Szwecja':'linear-gradient(#006aa7 40%,#fecc00 40% 60%,#006aa7 60%)','Japonia':'linear-gradient(#fff 35%,#bc002d 35% 65%,#fff 65%)','Korea':'linear-gradient(#fff 30%,#cd2e3a 30% 50%,#0047a0 50% 70%,#fff 70%)','USA':'linear-gradient(#b22234 33%,#fff 33% 66%,#3c3b6e 66%)','Rosja i Ukraina':'linear-gradient(#0057b7 50%,#ffd700 50%)','Rumunia':'linear-gradient(#002b7f 33%,#fcd116 33% 66%,#ce1126 66%)','Indie':'linear-gradient(#ff9933 33%,#fff 33% 66%,#138808 66%)'};
+// modele produkowane w Polsce pod marką zagraniczną
+const MODEL_KRAJ={'Fiat|126':'Polska','Fiat|126p':'Polska','Fiat|Cinquecento':'Polska','Fiat|Seicento':'Polska'};
 const kraj=m=>Object.keys(KRAJ).find(k=>KRAJ[k].includes(m))||'inne';
 const DIESEL=/(^|[\s\/(])(\d[.,]\d\s?)?(D|TD|TDI|TDS|SDI|HDI|DCI|DTI|CDI|CRDI|CRD|D-?4D|JTD|DTH|DTL|DI|TDCI|TDIC|DIESEL|TDS|GLD|XND|GRD|XAD|SRDT|GRDT|SLDT|SVDT|SRDT|DT|DID|TD5|GTD|DZ)([\s\/),.]|$)/i;
 function body(r){const s=[r.nadwozie,r.wersja,r.model].join(' ');
@@ -250,7 +252,7 @@ function mainPrice(r,u=S.unit){if(!r.hasP)return null;if(u==='nom'||!r.pln)retur
 const S={unit:(()=>{try{return localStorage.getItem('jednostka')||'nom'}catch{return 'nom'}})(),ceny:[],zrodla:[],wyp:[],tech:[],sort:{k:'data',d:-1},limit:50,showAll:false,loaded:false};
 const FILE={ceny:[],zrodla:[],wyp:[],tech:[]},DBD={ceny:[],zrodla:[],wyp:[],tech:[]};
 const F={q:$('#q'),yFrom:$('#yFrom'),yTo:$('#yTo'),marka:$('#fMarka'),model:$('#fModel'),kraj:$('#fKraj'),body:$('#fBody'),fuel:$('#fFuel'),kmMin:$('#kmMin'),kmMax:$('#kmMax'),pMin:$('#pMin'),pMax:$('#pMax'),src:$('#fSrc'),unc:$('#hideUnc')};
-function prep(r){r.kraj=kraj(r.marka);r.body=body(r);r.fuel=DIESEL.test(' '+[r.wersja,r.model,r.pojemnosc].join(' ')+' ')?'diesel':'benzyna';r.unc=isUnc(r);r.hasP=typeof r.cena==='number';r.pln=r.hasP&&r.waluta==='PLN';return r}
+function prep(r){r.kraj=MODEL_KRAJ[r.marka+'|'+r.model]||kraj(r.marka);r.body=body(r);r.fuel=DIESEL.test(' '+[r.wersja,r.model,r.pojemnosc].join(' ')+' ')?'diesel':'benzyna';r.unc=isUnc(r);r.hasP=typeof r.cena==='number';r.pln=r.hasP&&r.waluta==='PLN';return r}
 function merge(){for(const k of Object.keys(FILE)){const m=new Map();for(const r of FILE[k])m.set(r.id,r);for(const r of DBD[k])m.set(r.id,r);S[k]=[...m.values()]}S.ceny.forEach(prep);opts();route()}
 const uniq=(k,arr=S.ceny)=>[...new Set(arr.map(r=>r[k]).filter(v=>v!=null&&v!==''))].sort(byPl);
 function fill(el,list,all,lab=v=>v){const c=el.value;el.innerHTML=(all?`<option value="">${all}</option>`:'')+list.map(v=>`<option value="${esc(v)}">${esc(lab(v))}</option>`).join('');if(list.map(String).includes(c))el.value=c}
@@ -269,10 +271,10 @@ function filtered(){const q=F.q.value.trim().toLowerCase(),n=el=>el.value===''?n
     &&(!F.unc.checked||!r.unc)
     &&(!q||[r.marka,r.model,r.wersja,r.nadwozie,r.uwagi,r.rok,r.dealer,srcTitle(r.zrodloId)].join(' ').toLowerCase().includes(q)))}
 function stats(){const ys=uniq('rok');const n=S.zrodla.length;$('#stats').textContent=S.loaded?`${num(S.ceny.length)} wersji, ${uniq('marka').length} marek, ${n} ${n===1?'cennik':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'cenniki':'cenników'} z lat ${ys[0]}–${ys.at(-1)}`:'Wczytywanie danych…'}
-function brands(){if(!S.loaded)return;const g={};for(const r of S.ceny)(g[r.marka]??=[]).push(r);
-  const byK={};for(const m of Object.keys(g))(byK[kraj(m)]??=[]).push(m);
+const tot1=m=>new Set(S.ceny.filter(r=>r.marka===m).map(r=>r.kraj)).size>1;
+function brands(){if(!S.loaded)return;const byK={},tot={};for(const r of S.ceny){const o=(byK[r.kraj]??={});o[r.marka]=(o[r.marka]||0)+1;(tot[r.marka]??=new Set()).add(r.kraj)}
   const ks=Object.keys(byK).sort((a,b)=>(a==='inne')-(b==='inne')||byPl(a,b));
-  $('#brands').innerHTML=ks.map(k=>`<div class="country"><span>${esc(k)}</span><div class="blist">${byK[k].sort(byPl).map(m=>`<button class="brand" data-brand="${esc(m)}" aria-pressed="${F.marka.value===m}">${esc(m)}<sup>${g[m].length}</sup></button>`).join('')}</div></div>`).join('')}
+  $('#brands').innerHTML=ks.map(k=>`<div class="country"><span>${esc(k)}</span><div class="blist">${Object.keys(byK[k]).sort(byPl).map(m=>{const multi=tot[m].size>1,on=F.marka.value===m&&(!multi||F.kraj.value===k);return `<button class="brand" data-brand="${esc(m)}" data-kraj="${multi?esc(k):''}" aria-pressed="${on}">${esc(m)}<sup>${byK[k][m]}</sup></button>`}).join('')}</div></div>`).join('')}
 function ruler(){if(!S.loaded)return;const ys=uniq('rok').map(Number);if(!ys.length)return;const c={};for(const r of S.ceny)c[r.rok]=(c[r.rok]||0)+1;const mx=Math.max(...Object.values(c));
   const sel=F.yFrom.value&&F.yFrom.value===F.yTo.value?+F.yFrom.value:null;let h='';
   for(let y=ys[0];y<=ys.at(-1);y++){const n=c[y]||0;h+=n?`<button class="yr" data-year="${y}" aria-pressed="${sel===y}" title="${y}: ${num(n)} wersji${wage(y)?`, przeciętna pensja ${num(Math.round(wage(y)))} zł`:''}" style="--h:${Math.round(n/mx*100)}%"><i></i><b>${y}</b></button>`:`<div class="yr none" title="${y}: brak cenników"><i></i><b>${y}</b></div>`}
@@ -296,13 +298,13 @@ function price(r){if(!r.hasP)return '<span class="warn">nieczytelna</span>';let 
   if(r.cenaEUR)s+=`<span class="sub num">${num(r.cenaEUR)} €</span>`;
   if(/^netto/.test(r.rodzajCeny||''))s+='<span class="sub">netto</span>';if(r.unc)s+='<span class="sub warn">odczyt niepewny</span>';return s}
 function chips(rows){const m=F.marka.value;if(!m||F.model.value){$('#chips').innerHTML='';return}
-  const g={};for(const r of S.ceny.filter(r=>r.marka===m))(g[r.model]??=[]).push(r);
-  $('#chips').innerHTML=`<div class="bar"><h2 style="margin:0">${esc(m)}: modele</h2><span class="note" style="margin:0">kliknij, by zobaczyć ceny przez lata</span></div><div class="chips">`+Object.keys(g).sort(byPl).map(k=>{const ys=g[k].map(r=>r.rok);return `<a class="chip" href="#m-${slug(m)}--${slug(k)}">${esc(k)} <small>${Math.min(...ys)===Math.max(...ys)?ys[0]:Math.min(...ys)+'–'+Math.max(...ys)}</small></a>`}).join('')+'</div>'}
+  const g={};for(const r of S.ceny.filter(r=>r.marka===m&&(!F.kraj.value||r.kraj===F.kraj.value)))(g[r.model]??=[]).push(r);
+  $('#chips').innerHTML=`<div class="bar"><h2 style="margin:0">${esc(m)}${F.kraj.value&&tot1(m)?' ('+esc(F.kraj.value)+')':''}: modele</h2><span class="note" style="margin:0">kliknij, by zobaczyć ceny przez lata</span></div><div class="chips">`+Object.keys(g).sort(byPl).map(k=>{const ys=g[k].map(r=>r.rok);return `<a class="chip" href="#m-${slug(m)}--${slug(k)}">${esc(k)} <small>${Math.min(...ys)===Math.max(...ys)?ys[0]:Math.min(...ys)+'–'+Math.max(...ys)}</small></a>`}).join('')+'</div>'}
 function table(rows){const {k,d}=S.sort;
   const sv=r=>k==='marka'?r.marka+' '+r.model:k==='cena'&&r.pln&&S.unit!=='nom'?(conv(r.cena,r.rok)??r.cena):r[k];
   rows=[...rows].sort((a,b)=>{const x=sv(a),y=sv(b);return (typeof x==='number'&&typeof y==='number'?x-y:byPl(x??'',y??''))*d||byPl(a.id,b.id)});
   $('#count').textContent=S.loaded?`${num(rows.length)} z ${num(S.ceny.length)}`:'';
-  $('#rtitle').textContent=F.model.value?`${F.marka.value} ${F.model.value}`:F.marka.value||(F.q.value.trim()?`Wyniki dla „${F.q.value.trim()}”`:'Wersje');
+  $('#rtitle').textContent=F.model.value?`${F.marka.value} ${F.model.value}`:F.marka.value?F.marka.value+(F.kraj.value&&tot1(F.marka.value)?` (${F.kraj.value})`:''):(F.q.value.trim()?`Wyniki dla „${F.q.value.trim()}”`:'Wersje');
   const active=S.showAll||Object.values(F).some(el=>el.type==='checkbox'?el.checked:el.value!=='');
   $('[data-tableunit]').hidden=!CTX||(S.loaded&&!active);
   if(S.loaded&&!active){$('#count').textContent='';$('#tbl').classList.add('idle');$('#tbl tbody').innerHTML=`<tr><td colspan="6" class="empty">Wpisz model w wyszukiwarce, wybierz rok, markę albo filtr, a tutaj pojawią się pasujące wersje.<br><button class="btn" id="allBtn" style="margin-top:12px">Pokaż wszystkie ${num(S.ceny.length)} wersji</button></td></tr>`;$('#more').innerHTML='';return}
@@ -367,7 +369,7 @@ document.querySelectorAll('#tbl th button').forEach(b=>b.addEventListener('click
 $('#back').onclick=()=>{location.hash=''};
 $('#toList').onclick=()=>$('#list').scrollIntoView({block:'start'});
 document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-brand]');if(b){F.marka.value=F.marka.value===b.dataset.brand?'':b.dataset.brand;F.model.value='';opts();refresh();const nar=matchMedia('(max-width:1180px)').matches;if(nar)$('#bbox').open=false;(nar?$('#chips'):$('#list')).scrollIntoView({block:'start'});return}
+  const b=e.target.closest('[data-brand]');if(b){const same=F.marka.value===b.dataset.brand&&F.kraj.value===b.dataset.kraj;F.marka.value=same?'':b.dataset.brand;F.kraj.value=same?'':b.dataset.kraj;F.model.value='';opts();refresh();const nar=matchMedia('(max-width:1180px)').matches;if(nar)$('#bbox').open=false;(nar?$('#chips'):$('#list')).scrollIntoView({block:'start'});return}
   const y=e.target.closest('[data-year]');if(y){const v=y.dataset.year,on=F.yFrom.value===v&&F.yTo.value===v;F.yFrom.value=F.yTo.value=on?'':v;yrLimit();refresh();return}
   const u=e.target.closest('[data-u]');if(u){S.unit=u.dataset.u;try{localStorage.setItem('jednostka',S.unit)}catch{};const y=scrollY;route();scrollTo(0,y);return}
   const x=e.target.closest('[data-ex]');if(x){F.q.value=x.dataset.ex;refresh();F.q.focus();return}
