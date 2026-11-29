@@ -54,12 +54,12 @@ a{color:var(--accent)}
 .answers .more{color:#a9b8cb;font-size:15px;padding:6px 12px}
 .lead{margin:-2px 0 0;max-width:760px;color:#c9d5e3;font-size:clamp(16px,1.8vw,19px);line-height:1.4}
 .lead b{color:#fff;font-weight:600}
-.unit{display:inline-flex;flex-wrap:wrap;gap:0;border:1px solid #3a5072;border-radius:4px;overflow:hidden;align-self:start}
-.unit button{font:600 15px Barlow,sans-serif;color:#c9d5e3;background:transparent;border:0;padding:7px 12px;min-height:38px;cursor:pointer}
-.unit button+button{border-left:1px solid #3a5072}
-.unit button[aria-pressed=true]{background:#fff;color:var(--navy)}
-.unit button:focus-visible{outline:3px solid var(--hl);outline-offset:-3px}
-.unitrow{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;color:#a9b8cb;font-size:15px}
+.unit{display:inline-flex;flex-wrap:wrap;gap:0;border:1px solid var(--ink);border-radius:4px;overflow:hidden;align-self:start}
+.unit button{font:600 15px Barlow,sans-serif;color:var(--ink);background:transparent;border:0;padding:7px 12px;min-height:38px;cursor:pointer}
+.unit button+button{border-left:1px solid var(--ink)}
+.unit button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.unit button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.unitrow{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;color:var(--mute);font-size:15px}
 footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:14px}
 footer p{margin:0 0 6px;max-width:900px}
 /* linijka lat */
@@ -150,7 +150,6 @@ dialog::backdrop{background:rgb(5 12 22/.75)}
   <p class="lead">Ceny z <b>prawdziwych cenników z lat 1993–2003</b>: papierowych cenników dealerów i katalogów prasowych, przepisane pozycja po pozycji.</p>
   <div class="askrow"><input type="search" id="q" placeholder="np. Polonez Caro, Lanos 1.5, Golf TDI" autocomplete="off"><button id="toList" type="button">Pokaż w tabeli</button></div>
   <div class="ex" id="ex">Spróbuj:</div>
-  <div class="unitrow" hidden data-unitrow>Pokaż ceny:<span class="unit" data-unit></span></div>
   <ul class="answers" id="answers" aria-live="polite"></ul>
 </div></div>
 
@@ -195,10 +194,9 @@ dialog::backdrop{background:rgb(5 12 22/.75)}
 <div class="mhero"><div class="wrap">
   <button class="back" id="back">← Wróć do wyszukiwarki</button>
   <h1 id="mtitle"></h1><p class="note" id="msum"></p>
-  <div class="unitrow" hidden data-unitrow style="margin-top:14px">Pokaż ceny:<span class="unit" data-unit></span></div>
 </div></div>
 <section><div class="wrap">
-  <div class="sheet"><h2>Cena najtańszej wersji w kolejnych cennikach</h2><div class="fig" id="fig"><svg id="chart" role="img" aria-label="Wykres cen modelu"></svg></div>
+  <div class="sheet"><div class="head"><h2>Cena najtańszej wersji w kolejnych cennikach</h2><div class="unitrow" hidden data-unitrow>Pokaż ceny:<span class="unit" data-unit></span></div></div><div class="fig" id="fig"><svg id="chart" role="img" aria-label="Wykres cen modelu"></svg></div>
     <div class="legend"><span><i></i>najtańsza wersja w danym cenniku</span><span><i class="g"></i>od najtańszej do najdroższej wersji</span></div>
     <p class="note" style="margin-top:8px" id="chartnote"></p></div>
   <div id="msources"></div>
@@ -247,8 +245,9 @@ const wage=y=>CTX?.pensja?.[y]??null;
 const conv=(v,y,u=S.unit)=>u==='pens'?(wage(y)?v/wage(y):null):u==='dzis'?(factor(y)?v*factor(y):null):v;
 const pensFmt=x=>x.toLocaleString('pl-PL',{minimumFractionDigits:1,maximumFractionDigits:1})+' pensji';
 const dzisFmt=x=>'≈ '+num(Math.round(x/100)*100)+' zł';
+const UU=()=>document.body.classList.contains('model')?S.unit:'nom';
 const uf=v=>S.unit==='pens'?pensFmt(v):S.unit==='dzis'?dzisFmt(v):fmt(v);
-function mainPrice(r){if(!r.hasP)return null;if(S.unit==='nom'||!r.pln)return fmt(r.cena,r.waluta);const x=conv(r.cena,r.rok);if(x==null)return fmt(r.cena,r.waluta);return S.unit==='pens'?pensFmt(x):dzisFmt(x)}
+function mainPrice(r){if(!r.hasP)return null;if(UU()==='nom'||!r.pln)return fmt(r.cena,r.waluta);const x=conv(r.cena,r.rok);if(x==null)return fmt(r.cena,r.waluta);return S.unit==='pens'?pensFmt(x):dzisFmt(x)}
 const S={unit:(()=>{try{return localStorage.getItem('jednostka')||'nom'}catch{return 'nom'}})(),ceny:[],zrodla:[],wyp:[],tech:[],sort:{k:'data',d:-1},limit:50,showAll:false,loaded:false};
 const FILE={ceny:[],zrodla:[],wyp:[],tech:[]},DBD={ceny:[],zrodla:[],wyp:[],tech:[]};
 const F={q:$('#q'),yFrom:$('#yFrom'),yTo:$('#yTo'),marka:$('#fMarka'),model:$('#fModel'),kraj:$('#fKraj'),body:$('#fBody'),fuel:$('#fFuel'),kmMin:$('#kmMin'),kmMax:$('#kmMax'),pMin:$('#pMin'),pMax:$('#pMax'),src:$('#fSrc'),unc:$('#hideUnc')};
@@ -293,7 +292,7 @@ function answers(){const q=F.q.value.trim();$('#ex').innerHTML='Spróbuj: '+EX.m
     +`<li class="more">${num(hits.length)} ${hits.length===1?'pasująca wersja':'pasujących wersji'} w tabeli poniżej. Pokazuję najtańszą wersję z każdego cennika.</li>`}
 function engine(r){const p=r.pojemnosc==null||r.pojemnosc===''?'':typeof r.pojemnosc==='number'?num(r.pojemnosc)+' cm³':String(r.pojemnosc);return [p,r.moc?r.moc+' KM':''].filter(Boolean).join(', ')}
 function price(r){if(!r.hasP)return '<span class="warn">nieczytelna</span>';let s=mainPrice(r);
-  if(S.unit!=='nom'&&r.pln&&s!==fmt(r.cena,r.waluta))s+=`<span class="sub num">${esc(r.rok)}: ${fmt(r.cena,r.waluta)}</span>`;
+  if(UU()!=='nom'&&r.pln&&s!==fmt(r.cena,r.waluta))s+=`<span class="sub num">${esc(r.rok)}: ${fmt(r.cena,r.waluta)}</span>`;
   if(r.cenaStareZl)s+=`<span class="sub num">${num(r.cenaStareZl/1e6)} mln st. zł</span>`;
   if(r.cenaEUR)s+=`<span class="sub num">${num(r.cenaEUR)} €</span>`;
   if(/^netto/.test(r.rodzajCeny||''))s+='<span class="sub">netto</span>';if(r.unc)s+='<span class="sub warn">odczyt niepewny</span>';return s}
@@ -353,7 +352,7 @@ function model(m,mo){const v=S.ceny.filter(r=>slug(r.marka)===m&&slug(r.model)==
     <div class="srcgrid"><div class="scroll"><table class="stack"><thead><tr><th>Wersja</th><th>Silnik</th><th>Nadwozie</th><th>Wyposażenie</th><th class="num">Cena</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${esc(r.wersja)}${pub(r.uwagi)?`<span class="sub">${esc(pub(r.uwagi))}</span>`:''}</td><td>${esc(engine(r))}</td><td>${esc(r.nadwozie||r.body)}</td><td>${eqHtml(r.wyposazenie)}</td><td class="num">${i===0&&r.hasP?price(r).replace(/^([^<]+)/,'<span class="mark">$1</span>'):price(r)}</td></tr>`).join('')}</tbody></table></div></div>
     ${extra(S.wyp.filter(x=>x.zrodloId===id),'Wyposażenie i dopłaty')}${extra(S.tech.filter(x=>x.zrodloId===id),'Dane techniczne')}</div>`}).join('');
   requestAnimationFrame(chart)}
-function route(){units();const h=decodeURIComponent(location.hash.slice(1));const m=h.match(/^m-(.+?)--(.+)$/);
+function route(){units();stats();const h=decodeURIComponent(location.hash.slice(1));const m=h.match(/^m-(.+?)--(.+)$/);
   if(m){document.body.classList.add('model');model(m[1],m[2]);window.scrollTo(0,0)}else{document.title='Archiwum cenników samochodów';home()}}
 /* --- zdarzenia --- */
 const refresh=()=>{S.limit=50;home()};
