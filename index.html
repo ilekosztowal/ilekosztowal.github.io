@@ -271,7 +271,7 @@ function filtered(){const q=F.q.value.trim().toLowerCase(),n=el=>el.value===''?n
 function stats(){const ys=uniq('rok');const n=S.zrodla.length;$('#stats').textContent=S.loaded?`${num(S.ceny.length)} wersji, ${uniq('marka').length} marek, ${n} ${n===1?'cennik':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'cenniki':'cenników'} z lat ${ys[0]}–${ys.at(-1)}`:'Wczytywanie danych…'}
 function brands(){if(!S.loaded)return;const g={};for(const r of S.ceny)(g[r.marka]??=[]).push(r);
   const byK={};for(const m of Object.keys(g))(byK[kraj(m)]??=[]).push(m);
-  const ks=Object.keys(byK).sort((a,b)=>byK[b].reduce((s,m)=>s+g[m].length,0)-byK[a].reduce((s,m)=>s+g[m].length,0));
+  const ks=Object.keys(byK).sort((a,b)=>(a==='inne')-(b==='inne')||byPl(a,b));
   $('#brands').innerHTML=ks.map(k=>`<div class="country"><span>${esc(k)}</span><div class="blist">${byK[k].sort(byPl).map(m=>`<button class="brand" data-brand="${esc(m)}" aria-pressed="${F.marka.value===m}">${esc(m)}<sup>${g[m].length}</sup></button>`).join('')}</div></div>`).join('')}
 function ruler(){if(!S.loaded)return;const ys=uniq('rok').map(Number);if(!ys.length)return;const c={};for(const r of S.ceny)c[r.rok]=(c[r.rok]||0)+1;const mx=Math.max(...Object.values(c));
   const sel=F.yFrom.value&&F.yFrom.value===F.yTo.value?+F.yFrom.value:null;let h='';
