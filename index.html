@@ -140,7 +140,8 @@ dialog::backdrop{background:rgb(5 12 22/.75)}
  .rows td.empty.empty{display:block;grid-column:1/-1;padding:18px 0}.mmeta{display:block;color:var(--mute);font-size:13px}.sheet{padding:12px}}
 @media(max-width:600px){.unitrow{display:grid;gap:6px}.unitrow[hidden]{display:none}.unit{display:grid;grid-template-columns:repeat(3,1fr)}.unit button{padding:7px 4px;font-size:14px} .askrow button{display:none}.answers li a{grid-template-columns:1fr}.answers .mark{grid-row:auto;grid-column:1;justify-self:start;margin-top:4px}.yr{grid-template-rows:56px auto}.yr b{font-size:12px;writing-mode:vertical-rl;transform:rotate(180deg);border-top:0;border-right:2px solid var(--ink);padding:0 3px 0 0;justify-self:center}.yr.none b{border-color:var(--line)}
  table{font-size:14.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.6em;margin-inline-start:-7em;color:var(--mute);font-size:13px;font-weight:400}.stack td:empty{display:none}.fig{height:240px}.country{grid-template-columns:1fr}.country>span{padding:0}}
-</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent.replace(/ [▲▼]$/,'')||''}}).observe(document,{childList:true,subtree:true})</script></head>
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent.replace(/ [▲▼]$/,'')||''}}).observe(document,{childList:true,subtree:true})</script><script data-goatcounter="https://ilekosztowal.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
 <body>
 <div class="top"><div class="wrap"><a href="#">Archiwum cenników samochodów</a><span id="stats">Wczytywanie danych…</span></div></div>
 
@@ -389,6 +390,11 @@ route();
   await Promise.all((man.pliki||[]).filter(p=>typeof p==='string'&&/^data\/[\w.-]+\.json$/.test(p)).map(async p=>{const d=await (await fetch(p)).json();FILE.ceny.push(...(d.ceny||[]));FILE.zrodla.push(...(d.zrodla||[]));FILE.wyp.push(...(d.wyposazenie||[]));FILE.tech.push(...(d.dane_techniczne||[]))}));
   S.loaded=true;merge()}catch(e){S.loaded=true;merge()}})();
 }
+</script>
+<script>
+/* licznik odwiedzin: widok modelu (#m-...) liczony jako osobna strona */
+(()=>{const send=()=>{if(!location.hash.startsWith('#m-'))return;const go=()=>window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:location.pathname+location.hash,title:document.title});if(window.goatcounter&&window.goatcounter.count)go();else setTimeout(go,1500)};
+addEventListener('hashchange',()=>setTimeout(send,300));if(location.hash.startsWith('#m-'))addEventListener('load',()=>setTimeout(send,300))})();
 </script>
 </body>
 </html>
