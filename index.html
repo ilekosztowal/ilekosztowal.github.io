@@ -143,7 +143,7 @@ dialog::backdrop{background:rgb(5 12 22/.75)}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent.replace(/ [▲▼]$/,'')||''}}).observe(document,{childList:true,subtree:true})</script><script data-goatcounter="https://ilekosztowal.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-<div class="top"><div class="wrap"><a href="#">Archiwum cenników samochodów</a><span id="stats">Wczytywanie danych…</span></div></div>
+<div class="top"><div class="wrap"><a href="#">Archiwum cenników samochodów</a><span id="stats" style="margin-left:auto">Wczytywanie danych…</span><a id="odw" hidden href="https://ilekosztowal.goatcounter.com" target="_blank" rel="noopener" style="color:#ffe14d;font-weight:600;text-decoration:none;margin-left:14px"></a></div></div>
 
 <main id="home">
 <div class="hero"><div class="wrap ask">
@@ -392,6 +392,10 @@ route();
 }
 </script>
 <script>
+/* licznik widoczny tylko dla właściciela: włącz raz adresem ?licznik, wyłącz ?licznik=0 */
+(()=>{const q=new URLSearchParams(location.search);try{if(q.has('licznik'))q.get('licznik')==='0'?localStorage.removeItem('licznik'):localStorage.setItem('licznik','1');if(localStorage.getItem('licznik')!=='1')return}catch{return}
+  const a=document.getElementById('odw');a.hidden=false;a.textContent='Odwiedziny: …';
+  fetch('https://ilekosztowal.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{a.textContent='Odwiedziny: '+d.count;a.title='Łącznie od uruchomienia licznika. Kliknij, żeby otworzyć panel GoatCounter.'}).catch(()=>{a.textContent='Odwiedziny: panel';a.title='Licznik niedostępny (włącz „Allow adding visitor counts on your website” w ustawieniach GoatCounter albo odblokuj goatcounter.com)'})})();
 /* licznik odwiedzin: widok modelu (#m-...) liczony jako osobna strona */
 (()=>{const send=()=>{if(!location.hash.startsWith('#m-'))return;const go=()=>window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:location.pathname+location.hash,title:document.title});if(window.goatcounter&&window.goatcounter.count)go();else setTimeout(go,1500)};
 addEventListener('hashchange',()=>setTimeout(send,300));if(location.hash.startsWith('#m-'))addEventListener('load',()=>setTimeout(send,300))})();
