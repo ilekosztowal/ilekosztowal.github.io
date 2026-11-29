@@ -52,6 +52,16 @@ a{color:var(--accent)}
 .answers small{grid-column:1;color:#a9b8cb;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .answers .mark{grid-row:1/3;grid-column:2;font:700 22px "Barlow Semi Condensed",sans-serif;align-self:center}
 .answers .more{color:#a9b8cb;font-size:15px;padding:6px 12px}
+.lead{margin:-2px 0 0;max-width:760px;color:#c9d5e3;font-size:clamp(16px,1.8vw,19px);line-height:1.4}
+.lead b{color:#fff;font-weight:600}
+.unit{display:inline-flex;flex-wrap:wrap;gap:0;border:1px solid #3a5072;border-radius:4px;overflow:hidden;align-self:start}
+.unit button{font:600 15px Barlow,sans-serif;color:#c9d5e3;background:transparent;border:0;padding:7px 12px;min-height:38px;cursor:pointer}
+.unit button+button{border-left:1px solid #3a5072}
+.unit button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.unit button:focus-visible{outline:3px solid var(--hl);outline-offset:-3px}
+.unitrow{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;color:#a9b8cb;font-size:15px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:14px}
+footer p{margin:0 0 6px;max-width:900px}
 /* linijka lat */
 .ruler{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:end;gap:4px;margin-top:10px}
 .yr{all:unset;cursor:pointer;display:grid;grid-template-rows:110px auto;gap:4px;text-align:center;border-radius:3px;padding:4px 0}
@@ -128,7 +138,7 @@ dialog::backdrop{background:rgb(5 12 22/.75)}
  .rows td{border:0;padding:0}.rows td:nth-child(1),.rows td:nth-child(4),.rows td:nth-child(5){display:none}
  .rows td:nth-child(2){grid-column:1}.rows td.ver{grid-column:1;max-width:none}.rows td.ver .sub{display:none}.rows td:nth-child(6){grid-column:2;grid-row:1/3;align-self:center}
  .rows td.empty.empty{display:block;grid-column:1/-1;padding:18px 0}.mmeta{display:block;color:var(--mute);font-size:13px}.sheet{padding:12px}}
-@media(max-width:600px){ .askrow button{display:none}.answers li a{grid-template-columns:1fr}.answers .mark{grid-row:auto;grid-column:1;justify-self:start;margin-top:4px}.yr{grid-template-rows:56px auto}.yr b{font-size:12px;writing-mode:vertical-rl;transform:rotate(180deg);border-top:0;border-right:2px solid var(--ink);padding:0 3px 0 0;justify-self:center}.yr.none b{border-color:var(--line)}
+@media(max-width:600px){.unitrow{display:grid;gap:6px}.unitrow[hidden]{display:none}.unit{display:grid;grid-template-columns:repeat(3,1fr)}.unit button{padding:7px 4px;font-size:14px} .askrow button{display:none}.answers li a{grid-template-columns:1fr}.answers .mark{grid-row:auto;grid-column:1;justify-self:start;margin-top:4px}.yr{grid-template-rows:56px auto}.yr b{font-size:12px;writing-mode:vertical-rl;transform:rotate(180deg);border-top:0;border-right:2px solid var(--ink);padding:0 3px 0 0;justify-self:center}.yr.none b{border-color:var(--line)}
  table{font-size:14.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.6em;margin-inline-start:-7em;color:var(--mute);font-size:13px;font-weight:400}.stack td:empty{display:none}.fig{height:240px}.country{grid-template-columns:1fr}.country>span{padding:0}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent.replace(/ [▲▼]$/,'')||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
@@ -137,8 +147,10 @@ dialog::backdrop{background:rgb(5 12 22/.75)}
 <main id="home">
 <div class="hero"><div class="wrap ask">
   <label for="q">Ile kosztował nowy w polskich salonach…</label>
+  <p class="lead">Ceny z <b>prawdziwych cenników z lat 1993–2003</b>: papierowych cenników dealerów i katalogów prasowych, przepisane pozycja po pozycji.</p>
   <div class="askrow"><input type="search" id="q" placeholder="np. Polonez Caro, Lanos 1.5, Golf TDI" autocomplete="off"><button id="toList" type="button">Pokaż w tabeli</button></div>
   <div class="ex" id="ex">Spróbuj:</div>
+  <div class="unitrow" hidden data-unitrow>Pokaż ceny:<span class="unit" data-unit></span></div>
   <ul class="answers" id="answers" aria-live="polite"></ul>
 </div></div>
 
@@ -161,7 +173,7 @@ dialog::backdrop{background:rgb(5 12 22/.75)}
     <label class="f">Nadwozie<select id="fBody"></select></label>
     <label class="f">Paliwo<select id="fFuel"><option value="">Wszystkie</option><option>benzyna</option><option>diesel</option></select></label>
     <div class="f">Moc (KM)<div class="two"><input type="number" id="kmMin" placeholder="od" inputmode="numeric"><input type="number" id="kmMax" placeholder="do" inputmode="numeric"></div></div>
-    <div class="f">Cena (zł)<div class="two"><input type="number" id="pMin" placeholder="od" inputmode="numeric"><input type="number" id="pMax" placeholder="do" inputmode="numeric"></div></div>
+    <div class="f">Cena (ówczesne zł)<div class="two"><input type="number" id="pMin" placeholder="od" inputmode="numeric"><input type="number" id="pMax" placeholder="do" inputmode="numeric"></div></div>
     <label class="f">Źródło<select id="fSrc"></select></label>
     <label class="ck"><input type="checkbox" id="hideUnc"> ukryj niepewne odczyty</label>
     <p style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0"><button class="btn" id="reset">Wyczyść filtry</button><button class="btn" id="copy">Kopiuj CSV</button></p>
@@ -183,13 +195,19 @@ dialog::backdrop{background:rgb(5 12 22/.75)}
 <div class="mhero"><div class="wrap">
   <button class="back" id="back">← Wróć do wyszukiwarki</button>
   <h1 id="mtitle"></h1><p class="note" id="msum"></p>
+  <div class="unitrow" hidden data-unitrow style="margin-top:14px">Pokaż ceny:<span class="unit" data-unit></span></div>
 </div></div>
 <section><div class="wrap">
   <div class="sheet"><h2>Cena najtańszej wersji w kolejnych cennikach</h2><div class="fig" id="fig"><svg id="chart" role="img" aria-label="Wykres cen modelu"></svg></div>
     <div class="legend"><span><i></i>najtańsza wersja w danym cenniku</span><span><i class="g"></i>od najtańszej do najdroższej wersji</span></div>
-    <p class="note" style="margin-top:8px">Ceny w złotych z danego roku, bez przeliczania inflacji. Ceny sprzed 1995 r. pokazane po denominacji (stare zł ÷ 10 000).</p></div>
+    <p class="note" style="margin-top:8px" id="chartnote"></p></div>
   <div id="msources"></div>
 </div></section></main>
+
+<footer><div class="wrap">
+  <p>Ceny przepisane z oryginalnych cenników i katalogów z lat 1993–2003. Ceny sprzed 1995 r. pokazane po denominacji (stare zł ÷ 10 000).</p>
+  <p id="srcnote">„W pensjach”: cena podzielona przez przeciętne miesięczne wynagrodzenie brutto w gospodarce narodowej w danym roku (GUS). „Dzisiejsze zł”: cena przeliczona średniorocznymi wskaźnikami cen towarów i usług konsumpcyjnych GUS do poziomu cen z 2025 r. Od 1999 r. płaca brutto obejmuje też składki ZUS płacone przez pracownika, więc pensje sprzed 1999 r. i późniejsze nie są w pełni porównywalne.</p>
+</div></footer>
 
 <dialog id="zoom"><div class="dh"><b id="zt">Skan</b><button class="btn" data-close>Zamknij</button></div><div id="zbody"></div></dialog>
 
@@ -222,7 +240,16 @@ const TECH=/w źródle|waluta podstawowa|kurs NBP|odczyt|czyteln|nieostr|skan|pr
 const pub=s=>String(s||'').split(/;\s*/).flatMap(p=>p.split(/(?<=[a-ząćęłńóśźż0-9)”])\.\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ])/)).map(p=>p.replace(/\s*\(Cena\*+\)/g,'').replace(/\s*\([^)]*(w źródle|oznaczenie)[^)]*\)/g,'').trim()).filter(p=>p&&!TECH.test(p)).join('; ');
 const isUnc=r=>/niepewn|nieczyteln/i.test(r.uwagi||'');
 const air=w=>w&&w.poduszki!=null&&!/^(-|-\/-\/-|n\/n\/n|)$/i.test(String(w.poduszki).trim())&&!/^\d+ zł/.test(w.poduszki);
-const S={ceny:[],zrodla:[],wyp:[],tech:[],sort:{k:'data',d:-1},limit:50,showAll:false,loaded:false};
+let CTX=null;
+const UNITS=[['nom','ówczesne zł'],['pens','w pensjach'],['dzis','dzisiejsze zł']];
+const factor=y=>{if(!CTX)return null;let f=1;for(let t=+y+1;t<=CTX.rokBazowy;t++){const i=CTX.cpi[t];if(!i)return null;f*=i/100}return f};
+const wage=y=>CTX?.pensja?.[y]??null;
+const conv=(v,y,u=S.unit)=>u==='pens'?(wage(y)?v/wage(y):null):u==='dzis'?(factor(y)?v*factor(y):null):v;
+const pensFmt=x=>x.toLocaleString('pl-PL',{minimumFractionDigits:1,maximumFractionDigits:1})+' pensji';
+const dzisFmt=x=>'≈ '+num(Math.round(x/100)*100)+' zł';
+const uf=v=>S.unit==='pens'?pensFmt(v):S.unit==='dzis'?dzisFmt(v):fmt(v);
+function mainPrice(r){if(!r.hasP)return null;if(S.unit==='nom'||!r.pln)return fmt(r.cena,r.waluta);const x=conv(r.cena,r.rok);if(x==null)return fmt(r.cena,r.waluta);return S.unit==='pens'?pensFmt(x):dzisFmt(x)}
+const S={unit:(()=>{try{return localStorage.getItem('jednostka')||'nom'}catch{return 'nom'}})(),ceny:[],zrodla:[],wyp:[],tech:[],sort:{k:'data',d:-1},limit:50,showAll:false,loaded:false};
 const FILE={ceny:[],zrodla:[],wyp:[],tech:[]},DBD={ceny:[],zrodla:[],wyp:[],tech:[]};
 const F={q:$('#q'),yFrom:$('#yFrom'),yTo:$('#yTo'),marka:$('#fMarka'),model:$('#fModel'),kraj:$('#fKraj'),body:$('#fBody'),fuel:$('#fFuel'),kmMin:$('#kmMin'),kmMax:$('#kmMax'),pMin:$('#pMin'),pMax:$('#pMax'),src:$('#fSrc'),unc:$('#hideUnc')};
 function prep(r){r.kraj=kraj(r.marka);r.body=body(r);r.fuel=DIESEL.test(' '+[r.wersja,r.model,r.pojemnosc].join(' ')+' ')?'diesel':'benzyna';r.unc=isUnc(r);r.hasP=typeof r.cena==='number';r.pln=r.hasP&&r.waluta==='PLN';return r}
@@ -250,7 +277,7 @@ function brands(){if(!S.loaded)return;const g={};for(const r of S.ceny)(g[r.mark
   $('#brands').innerHTML=ks.map(k=>`<div class="country"><span>${esc(k)}</span><div class="blist">${byK[k].sort(byPl).map(m=>`<button class="brand" data-brand="${esc(m)}" aria-pressed="${F.marka.value===m}">${esc(m)}<sup>${g[m].length}</sup></button>`).join('')}</div></div>`).join('')}
 function ruler(){if(!S.loaded)return;const ys=uniq('rok').map(Number);if(!ys.length)return;const c={};for(const r of S.ceny)c[r.rok]=(c[r.rok]||0)+1;const mx=Math.max(...Object.values(c));
   const sel=F.yFrom.value&&F.yFrom.value===F.yTo.value?+F.yFrom.value:null;let h='';
-  for(let y=ys[0];y<=ys.at(-1);y++){const n=c[y]||0;h+=n?`<button class="yr" data-year="${y}" aria-pressed="${sel===y}" title="${y}: ${num(n)} wersji" style="--h:${Math.round(n/mx*100)}%"><i></i><b>${y}</b></button>`:`<div class="yr none" title="${y}: brak cenników"><i></i><b>${y}</b></div>`}
+  for(let y=ys[0];y<=ys.at(-1);y++){const n=c[y]||0;h+=n?`<button class="yr" data-year="${y}" aria-pressed="${sel===y}" title="${y}: ${num(n)} wersji${wage(y)?`, przeciętna pensja ${num(Math.round(wage(y)))} zł`:''}" style="--h:${Math.round(n/mx*100)}%"><i></i><b>${y}</b></button>`:`<div class="yr none" title="${y}: brak cenników"><i></i><b>${y}</b></div>`}
   const r=$('#ruler');r.style.setProperty('--n',ys.at(-1)-ys[0]+1);r.innerHTML=h}
 const name=r=>{const w=String(r.wersja||''),m=String(r.model);return r.marka+' '+(w.toLowerCase().startsWith(m.toLowerCase())?w:m+' '+w)};
 const EX=['Polonez Caro','Lanos','Fiat 126','Golf TDI','Mercedes W124','Fabia'];
@@ -262,10 +289,11 @@ function answers(){const q=F.q.value.trim();$('#ex').innerHTML='Spróbuj: '+EX.m
   const score=r=>(r.pln?0:2)+(car(r)?0:1);
   const best={};for(const r of hits){const k=r.zrodloId+'|'+r.marka+'|'+r.model,b=best[k];if(!b||score(r)<score(b)||(score(r)===score(b)&&r.cena<b.cena))best[k]=r}
   const list=Object.values(best).sort((a,b)=>byPl(a.data,b.data)).slice(0,6);
-  $('#answers').innerHTML=list.map(r=>`<li><a href="#m-${slug(r.marka)}--${slug(r.model)}"><b>${esc(name(r))}</b><small>${esc(srcTitle(r.zrodloId))}</small><span class="mark">${fmt(r.cena,r.waluta)}</span></a></li>`).join('')
+  $('#answers').innerHTML=list.map(r=>`<li><a href="#m-${slug(r.marka)}--${slug(r.model)}"><b>${esc(name(r))}</b><small>${esc(srcTitle(r.zrodloId))}</small><span class="mark">${mainPrice(r)}</span></a></li>`).join('')
     +`<li class="more">${num(hits.length)} ${hits.length===1?'pasująca wersja':'pasujących wersji'} w tabeli poniżej. Pokazuję najtańszą wersję z każdego cennika.</li>`}
 function engine(r){const p=r.pojemnosc==null||r.pojemnosc===''?'':typeof r.pojemnosc==='number'?num(r.pojemnosc)+' cm³':String(r.pojemnosc);return [p,r.moc?r.moc+' KM':''].filter(Boolean).join(', ')}
-function price(r){if(!r.hasP)return '<span class="warn">nieczytelna</span>';let s=fmt(r.cena,r.waluta);
+function price(r){if(!r.hasP)return '<span class="warn">nieczytelna</span>';let s=mainPrice(r);
+  if(S.unit!=='nom'&&r.pln&&s!==fmt(r.cena,r.waluta))s+=`<span class="sub num">${esc(r.rok)}: ${fmt(r.cena,r.waluta)}</span>`;
   if(r.cenaStareZl)s+=`<span class="sub num">${num(r.cenaStareZl/1e6)} mln st. zł</span>`;
   if(r.cenaEUR)s+=`<span class="sub num">${num(r.cenaEUR)} €</span>`;
   if(/^netto/.test(r.rodzajCeny||''))s+='<span class="sub">netto</span>';if(r.unc)s+='<span class="sub warn">odczyt niepewny</span>';return s}
@@ -283,7 +311,9 @@ function table(rows){const {k,d}=S.sort;
   $('#tbl tbody').innerHTML=shown.length?shown.map(r=>`<tr class="click" data-href="#m-${slug(r.marka)}--${slug(r.model)}"><td>${esc(r.rok)}</td><td><span class="mname">${esc(r.marka)} ${esc(r.model)}</span></td><td class="ver">${esc(r.wersja)}<span class="sub" title="${esc(srcTitle(r.zrodloId))}">${esc(srcTitle(r.zrodloId))}</span><span class="mmeta">${esc([r.rok,engine(r),r.nadwozie||r.body,r.fuel==='diesel'?'diesel':''].filter(Boolean).join(', '))}</span></td><td>${esc(engine(r))}${r.fuel==='diesel'?' <span class="tag">diesel</span>':''}</td><td>${esc(r.nadwozie||r.body)}</td><td class="num">${price(r)}</td></tr>`).join(''):`<tr><td colspan="6" class="empty">${S.loaded?'Brak wersji dla tych filtrów.':'Wczytywanie…'}</td></tr>`;
   $('#more').innerHTML=rows.length>S.limit?`<button class="btn" id="moreBtn">Pokaż kolejne 50 (zostało ${num(rows.length-S.limit)})</button>`:'';
   document.querySelectorAll('#tbl th button').forEach(b=>{b.textContent=b.textContent.replace(/ [▲▼]$/,'')+(b.dataset.s===k?(d>0?' ▲':' ▼'):'')})}
-function home(){document.body.classList.remove('model');stats();brands();ruler();answers();const r=filtered();chips(r);table(r)}
+function units(){const ok=!!CTX;document.querySelectorAll('[data-unitrow]').forEach(e=>e.hidden=!ok);if(!ok)return;
+  document.querySelectorAll('[data-unit]').forEach(e=>e.innerHTML=UNITS.map(([k,l])=>`<button type="button" data-u="${k}" aria-pressed="${S.unit===k}">${l}</button>`).join(''))}
+function home(){units();document.body.classList.remove('model');stats();brands();ruler();answers();const r=filtered();chips(r);table(r)}
 /* --- widok modelu --- */
 function eqHtml(w){if(!w)return '';const L=[['wspomaganie','wsp. kier.'],['abs','ABS'],['klimatyzacja','klima'],['centralnyZamek','c. zamek'],['elSzyby','el. szyby']];
   let s=w.poduszki!=null&&w.poduszki!==''?`<span>poduszki: ${esc(w.poduszki)}</span>`:'';
@@ -294,16 +324,20 @@ function chart(){const svg=$('#chart');if(!cur||!document.body.classList.contain
   const W=svg.clientWidth,H=svg.clientHeight,pts=cur.pts;if(!pts.length){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" font-size="14">Brak cen w złotych dla tego modelu</text>`;return}
   const narrow=W<520,L=narrow?54:72,R=16,T=16,B=34;
   const x0=Math.min(...pts.map(p=>p.t)),x1=Math.max(...pts.map(p=>p.t)),pad=x1===x0?1:0.4;
-  const xa=x0-pad,xb=x1+pad,ymax=Math.max(...pts.map(p=>p.max)),step=ymax>200000?50000:ymax>80000?20000:10000,yt=Math.ceil(ymax*1.08/step)*step;
+  const xa=x0-pad,xb=x1+pad,ymax=Math.max(...pts.map(p=>p.max)),step=(()=>{const raw=ymax/5,p=10**Math.floor(Math.log10(raw)),m=raw/p;return (m<=1?1:m<=2?2:m<=5?5:10)*p})(),yt=Math.ceil(ymax*1.08/step)*step;
   const X=t=>L+(t-xa)/(xb-xa)*(W-L-R),Y=v=>T+(1-v/yt)*(H-T-B);
   let g='';const ticks=[];for(let v=0;v<=yt;v+=step)ticks.push(v);const every=Math.ceil(ticks.length/(narrow?4:6));
-  ticks.forEach((v,i)=>{if(i%every)return;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)" >${v>=1000?num(v/1000)+' tys.':v}</text>`});
+  ticks.forEach((v,i)=>{if(i%every)return;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)" >${S.unit==='pens'?num(v):v>=1000?num(v/1000)+' tys.':v}</text>`});
   const yrs=[];for(let y=Math.ceil(xa);y<=Math.floor(xb);y++)yrs.push(y);const ye=Math.ceil(yrs.length/(narrow?5:12));
   yrs.forEach((y,i)=>{if(i%ye)return;g+=`<text x="${X(y)}" y="${H-10}" text-anchor="middle" font-size="12" fill="var(--mute)">${y}</text>`});
-  for(const p of pts)g+=`<rect x="${X(p.t)-6}" y="${Y(p.max)}" width="12" height="${Math.max(Y(p.min)-Y(p.max),2)}" rx="3" fill="var(--accent)" opacity=".22"><title>${esc(p.label)}: ${fmt(p.min)} – ${fmt(p.max)}</title></rect>`;
+  for(const p of pts)g+=`<rect x="${X(p.t)-6}" y="${Y(p.max)}" width="12" height="${Math.max(Y(p.min)-Y(p.max),2)}" rx="3" fill="var(--accent)" opacity=".22"><title>${esc(p.label)}: ${uf(p.min)} – ${uf(p.max)}</title></rect>`;
   g+=`<polyline fill="none" stroke="var(--ink)" stroke-width="2.5" points="${pts.map(p=>X(p.t)+','+Y(p.min)).join(' ')}"/>`;
-  pts.forEach((p,i)=>{g+=`<circle cx="${X(p.t)}" cy="${Y(p.min)}" r="6" fill="var(--hl)" stroke="var(--ink)" stroke-width="2"><title>${esc(p.label)}: od ${fmt(p.min)}</title></circle>`;
-    if(!narrow||i===0||i===pts.length-1){const right=X(p.t)>W-90;g+=`<text x="${X(p.t)+(right?-8:8)}" y="${Y(p.min)+(right?-10:18)}" text-anchor="${right?'end':'start'}" font-size="12" font-weight="700" fill="currentColor">${num(p.min)}</text>`}});
+  const lab=new Map(),LW=narrow?44:56,mn=pts.reduce((a,p,k)=>p.min<pts[a].min?k:a,0),mx=pts.reduce((a,p,k)=>p.min>pts[a].min?k:a,0),boxes=[];
+  const hit=(b)=>b.x0<L||b.x1>W-R+4||pts.some(q=>{const qx=X(q.t),qy=Y(q.min);return qx>b.x0-7&&qx<b.x1+7&&qy>b.y0-7&&qy<b.y1+7})||boxes.some(o=>b.x0<o.x1&&b.x1>o.x0&&b.y0<o.y1&&b.y1>o.y0);
+  for(const k of [0,pts.length-1,mn,mx,...pts.keys()]){if(lab.has(k))continue;const x=X(pts[k].t),y=Y(pts[k].min);
+    for(const [dx,dy,a] of [[8,18,'start'],[-8,18,'end'],[8,-10,'start'],[-8,-10,'end']]){const x0=a==='start'?x+dx:x+dx-LW,b={x0,x1:x0+LW,y0:y+dy-11,y1:y+dy+2};if(!hit(b)){boxes.push(b);lab.set(k,[dx,dy,a]);break}}}
+  pts.forEach((p,i)=>{g+=`<circle cx="${X(p.t)}" cy="${Y(p.min)}" r="6" fill="var(--hl)" stroke="var(--ink)" stroke-width="2"><title>${esc(p.label)}: od ${uf(p.min)}</title></circle>`;
+    if(lab.has(i)){const [dx,dy,an]=lab.get(i);g+=`<text x="${X(p.t)+dx}" y="${Y(p.min)+dy}" text-anchor="${an}" font-size="12" font-weight="700" fill="currentColor">${S.unit==='pens'?pensFmt(p.min).replace(' pensji',''):num(Math.round(p.min/(S.unit==='dzis'?100:1))*(S.unit==='dzis'?100:1))}</text>`}});
   svg.innerHTML=g}
 new ResizeObserver(chart).observe($('#fig'));
 function model(m,mo){const v=S.ceny.filter(r=>slug(r.marka)===m&&slug(r.model)===mo);if(!v.length){$('#mtitle').textContent=S.loaded?'Nie znaleziono modelu':'Wczytywanie…';$('#msources').innerHTML='';cur=null;return}
@@ -311,15 +345,15 @@ function model(m,mo){const v=S.ceny.filter(r=>slug(r.marka)===m&&slug(r.model)==
   $('#mtitle').innerHTML=`<span>${esc(marka)}</span> ${esc(model)}`;
   const gs={};for(const r of v)(gs[r.zrodloId]??=[]).push(r);
   const ids=Object.keys(gs).sort((a,b)=>byPl(gs[a][0].data,gs[b][0].data));
-  const pts=ids.map(id=>{const p=gs[id].filter(r=>r.pln&&car(r)),q=p.length?p:gs[id].filter(r=>r.pln);if(!q.length)return null;const d=String(q[0].data);const t=+d.slice(0,4)+((+d.slice(5,7)||6)-1)/12;return {t,min:Math.min(...q.map(r=>r.cena)),max:Math.max(...q.map(r=>r.cena)),label:srcTitle(id)}}).filter(Boolean).sort((a,b)=>a.t-b.t);
-  cur={pts};const ys=v.map(r=>r.rok);$('#msum').textContent=`${v.length} wersji w ${ids.length} ${ids.length===1?'cenniku':'cennikach'}, lata ${Math.min(...ys)===Math.max(...ys)?ys[0]:Math.min(...ys)+'–'+Math.max(...ys)}`;
+  const pts=ids.map(id=>{const p=gs[id].filter(r=>r.pln&&car(r)),q=p.length?p:gs[id].filter(r=>r.pln);if(!q.length)return null;const d=String(q[0].data);const t=+d.slice(0,4)+((+d.slice(5,7)||6)-1)/12,yr=q[0].rok,cv=v=>conv(v,yr)??v;return {t,min:cv(Math.min(...q.map(r=>r.cena))),max:cv(Math.max(...q.map(r=>r.cena))),label:srcTitle(id)}}).filter(Boolean).sort((a,b)=>a.t-b.t);
+  cur={pts};$('#chartnote').textContent=S.unit==='pens'?'Cena podzielona przez przeciętną miesięczną pensję brutto (GUS) z roku cennika.':S.unit==='dzis'?'Ceny przeliczone wskaźnikami inflacji GUS na złote z 2025 r.':'Ceny w złotych z danego roku, bez przeliczania inflacji.';const ys=v.map(r=>r.rok);$('#msum').textContent=`${v.length} wersji w ${ids.length} ${ids.length===1?'cenniku':'cennikach'}, lata ${Math.min(...ys)===Math.max(...ys)?ys[0]:Math.min(...ys)+'–'+Math.max(...ys)}`;
   const extra=(arr,lab)=>arr.filter(x=>x.marka===marka&&x.model===model).map(x=>`<h3>${lab}, ${esc(x.rok)}${x.zakres?', '+esc(x.zakres):''}</h3>${tabela(x.tabela)}${x.uwagi?`<p class="note">${esc(x.uwagi)}</p>`:''}`).join('');
   $('#msources').innerHTML=ids.map(id=>{const z=S.zrodla.find(z=>z.id===id)||{tytul:id,data:''},rows=gs[id].sort((a,b)=>(a.cena??1e12)-(b.cena??1e12)),dl=[...new Set(rows.map(r=>r.dealer).filter(Boolean))];
-    return `<div class="sheet" style="margin-top:22px"><h2>${esc(String(z.data).slice(0,4))}: ${esc(z.tytul)}</h2>${dl.length?`<p class="note" style="margin-top:4px">${dl.map(esc).join(', ')}</p>`:''}
+    return `<div class="sheet" style="margin-top:22px"><h2>${esc(String(z.data).slice(0,4))}: ${esc(z.tytul)}</h2>${(()=>{const y=gs[id][0].rok,w=wage(y),t=[dl.map(esc).join(', '),w?`Przeciętna pensja w ${esc(y)} r.: ${w.toLocaleString('pl-PL',{minimumFractionDigits:2})} zł brutto`:''].filter(Boolean);return t.length?`<p class="note" style="margin-top:4px">${t.join('. ')}</p>`:''})()}
     <div class="srcgrid"><div class="scroll"><table class="stack"><thead><tr><th>Wersja</th><th>Silnik</th><th>Nadwozie</th><th>Wyposażenie</th><th class="num">Cena</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${esc(r.wersja)}${pub(r.uwagi)?`<span class="sub">${esc(pub(r.uwagi))}</span>`:''}</td><td>${esc(engine(r))}</td><td>${esc(r.nadwozie||r.body)}</td><td>${eqHtml(r.wyposazenie)}</td><td class="num">${i===0&&r.hasP?price(r).replace(/^([^<]+)/,'<span class="mark">$1</span>'):price(r)}</td></tr>`).join('')}</tbody></table></div></div>
     ${extra(S.wyp.filter(x=>x.zrodloId===id),'Wyposażenie i dopłaty')}${extra(S.tech.filter(x=>x.zrodloId===id),'Dane techniczne')}</div>`}).join('');
   requestAnimationFrame(chart)}
-function route(){const h=decodeURIComponent(location.hash.slice(1));const m=h.match(/^m-(.+?)--(.+)$/);
+function route(){units();const h=decodeURIComponent(location.hash.slice(1));const m=h.match(/^m-(.+?)--(.+)$/);
   if(m){document.body.classList.add('model');model(m[1],m[2]);window.scrollTo(0,0)}else{document.title='Archiwum cenników samochodów';home()}}
 /* --- zdarzenia --- */
 const refresh=()=>{S.limit=50;home()};
@@ -335,6 +369,7 @@ $('#toList').onclick=()=>$('#list').scrollIntoView({block:'start'});
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-brand]');if(b){F.marka.value=F.marka.value===b.dataset.brand?'':b.dataset.brand;F.model.value='';opts();refresh();$('#list').scrollIntoView({block:'start'});return}
   const y=e.target.closest('[data-year]');if(y){const v=y.dataset.year,on=F.yFrom.value===v&&F.yTo.value===v;F.yFrom.value=F.yTo.value=on?'':v;yrLimit();refresh();return}
+  const u=e.target.closest('[data-u]');if(u){S.unit=u.dataset.u;try{localStorage.setItem('jednostka',S.unit)}catch{};const y=scrollY;route();scrollTo(0,y);return}
   const x=e.target.closest('[data-ex]');if(x){F.q.value=x.dataset.ex;refresh();F.q.focus();return}
   const tr=e.target.closest('tr[data-href]');if(tr){location.hash=tr.dataset.href;return}
   if(e.target.id==='moreBtn'){S.limit+=50;table(filtered());return}
@@ -347,6 +382,7 @@ $('#copy').addEventListener('click',async e=>{const h=['data','rok','marka','mod
 if(matchMedia('(max-width:1180px)').matches)$('#fbox').open=false;
 addEventListener('hashchange',route);
 route();
+(async()=>{try{CTX=await (await fetch('data/kontekst.json')).json();if(!CTX?.cpi||!CTX?.pensja)CTX=null}catch{CTX=null}route()})();
 (async()=>{try{const man=await (await fetch('data/manifest.json')).json();
   await Promise.all((man.pliki||[]).filter(p=>typeof p==='string'&&/^data\/[\w.-]+\.json$/.test(p)).map(async p=>{const d=await (await fetch(p)).json();FILE.ceny.push(...(d.ceny||[]));FILE.zrodla.push(...(d.zrodla||[]));FILE.wyp.push(...(d.wyposazenie||[]));FILE.tech.push(...(d.dane_techniczne||[]))}));
   S.loaded=true;merge()}catch(e){S.loaded=true;merge()}})();
