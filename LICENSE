@@ -1,0 +1,73 @@
+ILEKOSZTOWAL — ARCHIWUM CENNIKÓW SAMOCHODOWYCH 1993–2003
+Licencje
+========================================================
+
+Projekt: https://ilekosztowal.github.io
+Autor i producent bazy danych: Konrad (ilekosztowal)
+
+
+1. BAZA DANYCH (katalog data/, pliki JSON)
+------------------------------------------
+
+Baza danych jest udostępniona na licencji
+Open Data Commons Open Database License (ODbL) w wersji 1.0.
+
+Pełny tekst licencji: https://opendatacommons.org/licenses/odbl/1-0/
+Streszczenie:         https://opendatacommons.org/licenses/odbl/summary/
+
+W skrócie oznacza to, że możesz swobodnie kopiować, rozpowszechniać
+i wykorzystywać bazę, tworzyć z niej opracowania i utwory pochodne,
+także komercyjnie, pod trzema warunkami:
+
+  * wskazanie źródła (attribution) — przy każdym publicznym
+    wykorzystaniu bazy lub jej istotnej części należy podać:
+    „Źródło: ilekosztowal.github.io, licencja ODbL 1.0”
+    wraz z odnośnikiem do https://ilekosztowal.github.io;
+  * na tych samych warunkach (share-alike) — jeśli publicznie
+    udostępniasz zmienioną lub rozszerzoną wersję bazy, udostępniasz
+    ją na licencji ODbL 1.0;
+  * bez ograniczeń technicznych (keep open) — jeśli rozpowszechniasz
+    bazę z zabezpieczeniem technicznym ograniczającym dostęp, musisz
+    równolegle udostępnić wersję bez takiego zabezpieczenia.
+
+Niezależnie od powyższego autorowi przysługuje prawo producenta bazy
+danych (ochrona sui generis) na podstawie ustawy z dnia 27 lipca 2001 r.
+o ochronie baz danych (Dz.U. z 2021 r. poz. 386). Pobieranie
+i wtórne wykorzystanie istotnej części bazy poza warunkami tej licencji
+jest zabronione.
+
+Same ceny pochodzą z publikowanych cenników dealerskich i katalogów
+prasowych z lat 1993–2003 i jako fakty nie są przedmiotem prawa
+autorskiego. Przedmiotem ochrony jest zebranie, weryfikacja i układ
+tych danych w bazie.
+
+
+2. KOD STRONY (index.html)
+--------------------------
+
+Copyright (c) 2026 Konrad (ilekosztowal)
+
+Niniejszym udziela się nieodpłatnego zezwolenia każdej osobie, która
+otrzyma kopię tego oprogramowania i powiązanych plików dokumentacji
+(„Oprogramowanie”), na nieograniczone korzystanie z Oprogramowania,
+w tym bez ograniczeń na jego używanie, kopiowanie, modyfikowanie,
+łączenie, publikowanie, rozpowszechnianie, udzielanie sublicencji
+oraz sprzedaż kopii Oprogramowania, a także na zezwalanie na to osobom,
+którym Oprogramowanie zostało dostarczone, pod następującym warunkiem:
+
+Powyższa nota o prawach autorskich oraz niniejsza nota o zezwoleniu
+zostaną zawarte we wszystkich kopiach lub istotnych częściach
+Oprogramowania.
+
+OPROGRAMOWANIE JEST DOSTARCZANE „W TAKIM STANIE, W JAKIM JEST”, BEZ
+JAKICHKOLWIEK GWARANCJI, WYRAŹNYCH LUB DOMNIEMANYCH, W TYM BEZ GWARANCJI
+PRZYDATNOŚCI HANDLOWEJ, PRZYDATNOŚCI DO OKREŚLONEGO CELU ORAZ
+NIENARUSZANIA PRAW. W ŻADNYM WYPADKU AUTORZY ANI POSIADACZE PRAW
+AUTORSKICH NIE PONOSZĄ ODPOWIEDZIALNOŚCI ZA JAKIEKOLWIEK ROSZCZENIA,
+SZKODY LUB INNĄ ODPOWIEDZIALNOŚĆ, CZY TO W RAMACH UMOWY, CZYNU
+NIEDOZWOLONEGO, CZY NA INNEJ PODSTAWIE, WYNIKAJĄCE Z OPROGRAMOWANIA,
+JEGO WYKORZYSTANIA LUB INNYCH DZIAŁAŃ Z NIM ZWIĄZANYCH, ALBO Z NIMI
+POWIĄZANE.
+
+(Licencja MIT. Wersja angielska, rozstrzygająca w razie wątpliwości:
+https://opensource.org/license/mit)
