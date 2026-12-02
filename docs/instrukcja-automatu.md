@@ -52,7 +52,9 @@ Dopłaty i pakiety do `wyposazenie`; silniki, osiągi, wymiary do `dane_technicz
 
 - Tylko to, co widać na skanie. Nieczytelnych cyfr nie zgaduj: oznacz w uwagach albo pomiń pozycję.
 - Rok w bazie = data cen, nie rok wydania katalogu (Auto Katalog 1997 → ceny z 1.09.1996 → rok 1996).
-  Gdy cennik nie ma żadnej daty, nie zgaduj roku: pomiń ten skan, zostaw go w rejestrze jako
+  Gdy cennik nie ma żadnej daty, a skan leży w podfolderze z rocznikiem — weź rok z nazwy tego
+  folderu i zapisz w uwagach źródła, skąd pochodzi („rok z folderu na Dysku”). Gdy nie ma ani
+  daty, ani rocznika, nie zgaduj: pomiń ten skan, zostaw go w rejestrze jako
   `"status": "czeka-na-rok"` i zapytaj Konrada w podsumowaniu.
 - Ceny w euro i zł: sprawdź, czy zł = euro × kurs dealera. Netto/brutto: × 1,22 (VAT 22%).
 - **Skany sfotografowane pod kątem**: kolumna cen potrafi być przesunięta o wiersz względem
@@ -88,20 +90,37 @@ powtórzyć.
 
 ## Procedura jednego przebiegu
 
-1. Wylistuj zawartość folderu Google Drive `13O2gDk-Q5TlsiyTW_I2Xt0sUOV7I2yJC`
-   („Cenniki / do wpisania” na Dysku Konrada):
-   `search_files` z `parentId = '13O2gDk-Q5TlsiyTW_I2Xt0sUOV7I2yJC'`.
-   Obok jest folder „wpisane” (`1Rat66Xfynx1BBQrzKtpPKT3faji8g8Oa`), ale **nie próbuj nic tam
-   przenosić**: te foldery powstały poza konektorem, więc Drive zwraca dla nich
+1. Znajdź wszystkie foldery „do wpisania” na Dysku Konrada:
+   `search_files` z `title contains 'do wpisania' and mimeType = 'application/vnd.google-apps.folder'`.
+   Nie zaszywaj jednego id na stałe. Konrad trzyma skany w folderze `Cenniki\do wpisania` na
+   komputerze, a Google Drive for desktop synchronizuje go do gałęzi **Komputery → <nazwa
+   komputera>**, nie do „Mój dysk”. Każdy podłączony komputer (laptop, PC) dostaje własną gałąź
+   i własne id, więc wyszukiwanie po nazwie obejmuje je wszystkie naraz, także folder w „Mój
+   dysk”, gdyby Konrad wrzucił coś przez przeglądarkę albo z telefonu.
+   Znane id na 2.12.2026: laptop `1x9e4uuVa6aFS4D5fLGJ9u3cfEUnbyg2Z`, „Mój dysk”
+   `13O2gDk-Q5TlsiyTW_I2Xt0sUOV7I2yJC`.
+   Pliki pobieraj z całego poddrzewa każdego z tych folderów (`'<id>' in ancestors`), bo wewnątrz
+   są podfoldery z rocznikiem.
+   Obok bywa folder „wpisane”, ale **nie próbuj nic tam przenosić**: foldery zsynchronizowane
+   z komputera powstały poza konektorem, więc Drive zwraca dla nich
    `canMoveItemWithinDrive: false` i każda próba przeniesienia zostanie odrzucona. Konrad
    przekłada pliki ręcznie, jeśli w ogóle chce; automat opiera się wyłącznie na rejestrze.
 2. Pobierz `https://ilekosztowal.github.io/data/_wpisane-skany.json` (narzędziem WebFetch —
    powłoka kontenera **nie ma** dostępu do ilekosztowal.github.io, egress proxy zwraca 403).
    Odrzuć pliki, których `fileId` już tam jest. Jeśli nic nie zostało — zakończ bez żadnych
    zmian i bez powiadomienia.
-3. Pogrupuj pozostałe skany w cenniki: wspólny przedrostek nazwy przed ostatnim `-<liczba>`
-   to jeden cennik (`opel-wotex-1998-1.jpg` + `-2.jpg` = jeden). Podfolder też grupuje.
-   Jeden przebieg = maksymalnie 2 cenniki; resztę zostaw na następny raz i napisz o tym.
+3. Pogrupuj pozostałe skany w cenniki.
+   - **Podfolder z rocznikiem** (`do wpisania\1998\…`) mówi, z którego roku są ceny. Traktuj to
+     jako wskazówkę Konrada, nie jako dane ze skanu: rok w bazie nadal bierzesz z cennika, gdy
+     cennik datę ma. Gdy cennik daty nie ma, rocznik z nazwy folderu wystarczy — nie pytaj
+     wtedy o rok, tylko odnotuj w uwagach źródła „rok z folderu na Dysku”.
+   - Rocznik **nie** oznacza jednego cennika: w jednym roku może ich być kilka. Jeśli nazwy mają
+     wspólny przedrostek przed ostatnim `-<liczba>` (`opel-wotex-1998-1.jpg` + `-2.jpg`), to
+     jeden cennik. Przy nazwach bez sensu (zrzuty z Facebooka typu `530272386_4106…_n.jpg`)
+     obejrzyj skany i pogrupuj po treści: ten sam dealer, ta sama marka, ciągłość tabeli,
+     nagłówki „cd.”. Gdy nie da się rozstrzygnąć, potraktuj każdy skan jako osobny cennik
+     i napisz Konradowi, że grupowanie było niepewne.
+   - Jeden przebieg = maksymalnie 2 cenniki; resztę zostaw na następny raz i napisz o tym.
 4. Pobierz obrazy (`download_file_content`), zapisz na dysku kontenera i obejrzyj je narzędziem
    Read. Przekrzywione lub obrócone skany obróć i przytnij (PIL) zanim je odczytasz.
 5. Sprawdź w `docs/zrodla.md` w tym repo, czy tego cennika już nie ma. Jeśli jest — wpisz do
