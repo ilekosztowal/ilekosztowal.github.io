@@ -88,9 +88,13 @@ powtórzyć.
 
 ## Procedura jednego przebiegu
 
-1. Wylistuj zawartość folderu Google Drive `1B3w99TSP1zZlrdDhlCIclFk4NtRg6Bmp`
-   („Cenniki do wpisania”):
-   `search_files` z `parentId = '1B3w99TSP1zZlrdDhlCIclFk4NtRg6Bmp'`.
+1. Wylistuj zawartość folderu Google Drive `13O2gDk-Q5TlsiyTW_I2Xt0sUOV7I2yJC`
+   („Cenniki / do wpisania” na Dysku Konrada):
+   `search_files` z `parentId = '13O2gDk-Q5TlsiyTW_I2Xt0sUOV7I2yJC'`.
+   Obok jest folder „wpisane” (`1Rat66Xfynx1BBQrzKtpPKT3faji8g8Oa`), ale **nie próbuj nic tam
+   przenosić**: te foldery powstały poza konektorem, więc Drive zwraca dla nich
+   `canMoveItemWithinDrive: false` i każda próba przeniesienia zostanie odrzucona. Konrad
+   przekłada pliki ręcznie, jeśli w ogóle chce; automat opiera się wyłącznie na rejestrze.
 2. Pobierz `https://ilekosztowal.github.io/data/_wpisane-skany.json` (narzędziem WebFetch —
    powłoka kontenera **nie ma** dostępu do ilekosztowal.github.io, egress proxy zwraca 403).
    Odrzuć pliki, których `fileId` już tam jest. Jeśli nic nie zostało — zakończ bez żadnych
