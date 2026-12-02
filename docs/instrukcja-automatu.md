@@ -57,6 +57,14 @@ Dopłaty i pakiety do `wyposazenie`; silniki, osiągi, wymiary do `dane_technicz
   daty, ani rocznika, nie zgaduj: pomiń ten skan, zostaw go w rejestrze jako
   `"status": "czeka-na-rok"` i zapytaj Konrada w podsumowaniu.
 - Ceny w euro i zł: sprawdź, czy zł = euro × kurs dealera. Netto/brutto: × 1,22 (VAT 22%).
+- **Ceny w obcej walucie (DEM, USD, euro, cokolwiek) wchodzą do bazy wyłącznie wtedy, gdy kurs
+  jest podany na samym skanie.** Dotyczy to zwłaszcza cenników marek niemieckich z lat 90.,
+  gdzie ceny bywają w markach lub dolarach. Kursu nie szukaj na własną rękę — ani w sieci, ani
+  w tabelach NBP, ani w pamięci, ani w innych cennikach z tego samego roku. Nie ma kursu na
+  skanie → nie wpisujesz tego cennika w ogóle: do rejestru wpada ze statusem `pominiety`
+  i uwagą „brak kursu na skanie”, a Konrad dostaje o tym jedno zdanie. Gdy kurs jest, zapisz
+  go w polu `kursWaluty` (albo `kursEUR`) razem z `walutaPodstawowa` i `cenaWalutaPodstawowa`,
+  a w `cena` przelicz na złote.
 - **Skany sfotografowane pod kątem**: kolumna cen potrafi być przesunięta o wiersz względem
   wierszy tabeli. Policz wiersze i policz ceny — muszą się zgadzać co do sztuki — a przypisanie
   sprawdź arytmetyką cennika: stałe różnice między wersją 3- a 5-drzwiową, między sedanem
@@ -142,14 +150,25 @@ powtórzyć.
     Uwaga: `index.html` wczytuje wszystkie pliki z manifestu przez `Promise.all`, więc jeden
     plik zwracający 404 wywala całe ładowanie danych. Przy zakeszowanym 404 najprościej zmienić
     nazwę pliku.
-11. Napisz Konradowi krótkie podsumowanie: co weszło (liczba wersji, marki), co pominięte i
-    dlaczego, potwierdzenie, że jest na ilekosztowal.github.io. Gdy nie było nic do zrobienia —
-    nie pisz nic.
+11. Przenieś przerobione skany z „do wpisania” do „wpisane”, zachowując podfolder z rocznikiem
+    (`wpisane\1998\…`), i nadaj im nazwę źródła (np. `opel-wotex-1998-s1.jpg`).
+    **Zanim spróbujesz, sprawdź `canMoveItemWithinDrive` danego pliku** (`get_file_metadata`).
+    Dla plików w folderach zsynchronizowanych z komputera Drive zwraca `false` i odrzuci każde
+    przeniesienie — nie ponawiaj i nie kombinuj obejściami. Wtedy napisz Konradowi jednym
+    zdaniem, które pliki zostały w „do wpisania” i że musi je przełożyć sam; rejestr i tak
+    pilnuje, żeby nie trafiły do bazy drugi raz. Gdy `canMoveItemWithinDrive` jest `true`
+    (pliki wrzucone przez konektor), przenieś je normalnie przez `update_file`.
+12. Napisz Konradowi krótkie podsumowanie: **wylicz, co dokładnie weszło** — nazwa źródła,
+    liczba wersji, marki, nazwa pliku danych i prefiks id — co pominięte i dlaczego, oraz
+    potwierdzenie, że jest na ilekosztowal.github.io. Dopisz, które skany udało się przenieść
+    do „wpisane”, a które nie. Gdy nie było nic do zrobienia — nie pisz nic.
 
 ## Czego automat nie robi sam
 
 - Nie zmienia `index.html`.
-- Nie kasuje ani nie przenosi plików na Dysku (rejestr zamiast tego).
-- Nie zgaduje roku cen — pyta.
+- Nie kasuje niczego na Dysku. Przenosi do „wpisane” tylko te pliki, dla których Drive na to
+  pozwala; o reszcie informuje. Rejestr jest ostatecznym śladem, nie położenie pliku.
+- Nie zgaduje roku cen — pyta (chyba że rocznik wynika z nazwy podfolderu).
+- Nie szuka kursu waluty poza skanem. Brak kursu na skanie = cennik w obcej walucie nie wchodzi.
 - Nie wgrywa cennika, którego nie potrafi odczytać na tyle, żeby liczba wierszy zgadzała się
   z liczbą cen.
