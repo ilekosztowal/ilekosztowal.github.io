@@ -141,35 +141,49 @@ dialog::backdrop{background:rgb(5 12 22/.75)}
 @media(max-width:600px){.unitrow{display:grid;gap:6px}.unitrow[hidden]{display:none}.unit{display:grid;grid-template-columns:repeat(3,1fr)}.unit button{padding:7px 4px;font-size:14px} .askrow button{display:none}.answers li a{grid-template-columns:1fr}.answers .mark{grid-row:auto;grid-column:1;justify-self:start;margin-top:4px}.yr{grid-template-rows:56px auto}.yr b{font-size:12px;writing-mode:vertical-rl;transform:rotate(180deg);border-top:0;border-right:2px solid var(--ink);padding:0 3px 0 0;justify-self:center}.yr.none b{border-color:var(--line)}
  table{font-size:14.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.6em;margin-inline-start:-7em;color:var(--mute);font-size:13px;font-weight:400}.stack td:empty{display:none}.fig{height:240px}.country{grid-template-columns:1fr}.country>span{padding:0}}
 /* --- czarne tablice 1976 --- */
-.plwrap{display:grid;gap:14px;max-width:860px}
+.herogrid{display:grid;gap:26px 36px;grid-template-columns:minmax(0,1fr) minmax(300px,400px);align-items:start}
+.plask{display:grid;gap:10px;align-content:start}
+.plask h2{font:800 clamp(24px,3vw,32px)/1.05 "Barlow Semi Condensed",sans-serif;margin:0;letter-spacing:-.01em}
+.plnote{color:#a9b8cb;font-size:14.5px;margin:0}
+.plnote a{color:#fff}
+@media(max-width:980px){.herogrid{grid-template-columns:1fr}.plask{border-top:1px solid #33496b;padding-top:20px}}
 .plate{background:#111;border:3px solid var(--ink);border-radius:8px;padding:8px 10px;box-shadow:inset 0 0 0 2px #111,0 1px 0 var(--line)}
-.plate input{font:700 clamp(26px,5vw,44px)/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.14em;text-align:center;text-transform:uppercase;color:#fff;background:transparent;border:0;min-height:62px;padding:4px 8px}
+.plate input{font:700 clamp(24px,3.4vw,36px)/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.14em;text-align:center;text-transform:uppercase;color:#fff;background:transparent;border:0;min-height:62px;padding:4px 8px}
 .plate input::placeholder{color:#4d5663;letter-spacing:.14em}
 .plate input:focus{outline:3px solid var(--hl);outline-offset:2px;border-radius:4px}
 .plout:empty{display:none}
-.plout{background:var(--paper);border-top:4px solid var(--ink);padding:14px 16px 16px}
-.plout h3{font:700 clamp(21px,3vw,27px)/1.15 "Barlow Semi Condensed",sans-serif;margin:0 0 2px}
-.plout dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:10px 0 0}
+.plout{background:var(--paper);color:var(--ink);border-top:4px solid var(--ink);padding:14px 16px 16px}
+.plout h3{font:700 clamp(19px,2.4vw,23px)/1.15 "Barlow Semi Condensed",sans-serif;margin:0 0 2px}
+.plout dl{margin:10px 0 0}
 .plout dt{color:var(--mute);font-size:14.5px}
-.plout dd{margin:0;font-weight:600}
+.plout dd{margin:0 0 8px;font-weight:600}
 .plout ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:3px}
 .plout li{font-size:15px;border-top:1px solid var(--line);padding-top:3px}
 .plout li b{font-weight:700}
 .plout .zak{color:var(--mute);font-size:13.5px;margin-left:6px}
 .plex{font:inherit;background:transparent;border:0;border-bottom:1px dashed currentColor;color:inherit;padding:0;cursor:pointer}
-@media(max-width:600px){.plout dl{grid-template-columns:1fr;gap:0 0}.plout dd{margin-bottom:8px}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent.replace(/ [▲▼]$/,'')||''}}).observe(document,{childList:true,subtree:true})</script><script data-goatcounter="https://ilekosztowal.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="top"><div class="wrap"><a href="#">Archiwum cenników samochodów</a><span id="stats" style="margin-left:auto">Wczytywanie danych…</span><a id="odw" hidden href="https://ilekosztowal.goatcounter.com" target="_blank" rel="noopener" style="color:#ffe14d;font-weight:600;text-decoration:none;margin-left:14px"></a></div></div>
 
 <main id="home">
-<div class="hero"><div class="wrap ask">
+<div class="hero"><div class="wrap herogrid">
+<div class="ask">
   <label for="q">Ile kosztował nowy w polskich salonach…</label>
   <p class="lead">Ceny z <b>prawdziwych cenników z lat 1993–2003</b>: papierowych cenników dealerów i katalogów prasowych, przepisane pozycja po pozycji.</p>
   <div class="askrow"><input type="search" id="q" placeholder="np. Polonez Caro, Lanos 1.5, Golf TDI" autocomplete="off"><button id="toList" type="button">Pokaż w tabeli</button></div>
   <div class="ex" id="ex">Spróbuj:</div>
   <ul class="answers" id="answers" aria-live="polite"></ul>
+</div>
+
+<div class="plask" id="tablice">
+  <h2>Czarne tablice 1976</h2>
+  <p class="plnote">Z jakiego miasta jest ta rejestracja? Wpisz numer, np. <button class="plex" data-plex="GKV 4901">GKV 4901</button> albo <button class="plex" data-plex="BPA 050S">BPA 050S</button>.</p>
+  <div class="plate"><input id="pl" type="search" inputmode="latin" autocomplete="off" spellcheck="false" placeholder="GKV 4901" aria-label="Numer tablicy wzoru 1976"></div>
+  <div id="plout" class="plout" aria-live="polite"></div>
+  <p class="plnote">Tablice wydawane do 2000 r.: dwie pierwsze litery to województwo z lat 1975–1998, trzecia to seria. Zakresy z opracowań społeczności <a href="https://wptr.pl">wptr.pl</a>, miejscami niepełnych. Białe z eurobandem to wzór 2000 — nie ma ich w bazie.</p>
+</div>
 </div></div>
 
 <section><div class="wrap">
@@ -206,15 +220,6 @@ dialog::backdrop{background:rgb(5 12 22/.75)}
       <p id="more" style="text-align:center;margin:12px 0 0"></p>
     </div>
   </div>
-</div></section>
-
-<section id="tablice"><div class="wrap">
-  <div class="head"><h2>Czarne tablice: skąd jest ta rejestracja?</h2><p class="note">Tablice wzoru 1976 (białe znaki na czarnym tle), wydawane do 2000 r. Wpisz numer, np. <button class="plex" data-plex="GKV 4901">GKV 4901</button> albo <button class="plex" data-plex="BPA 050S">BPA 050S</button>.</p></div>
-  <div class="plwrap">
-    <div class="plate"><input id="pl" type="search" inputmode="latin" autocomplete="off" spellcheck="false" placeholder="GKV 4901" aria-label="Numer tablicy wzoru 1976"></div>
-    <div id="plout" class="plout" aria-live="polite"></div>
-  </div>
-  <p class="note" style="margin-top:12px">Pierwsze dwie litery to jedno z 49 województw z lat 1975–1998, trzecia to seria. Dane o zakresach pochodzą z opracowań społeczności <a href="https://wptr.pl">wptr.pl</a> i bywają niepełne albo urwane w źródle. Tablice zielone to motorowery, żółte — tymczasowe i próbne; białe z eurobandem to już wzór 2000 i nie ma ich w tej bazie.</p>
 </div></section>
 </main>
 
