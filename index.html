@@ -140,6 +140,24 @@ dialog::backdrop{background:rgb(5 12 22/.75)}
  .rows td.empty.empty{display:block;grid-column:1/-1;padding:18px 0}.mmeta{display:block;color:var(--mute);font-size:13px}.sheet{padding:12px}}
 @media(max-width:600px){.unitrow{display:grid;gap:6px}.unitrow[hidden]{display:none}.unit{display:grid;grid-template-columns:repeat(3,1fr)}.unit button{padding:7px 4px;font-size:14px} .askrow button{display:none}.answers li a{grid-template-columns:1fr}.answers .mark{grid-row:auto;grid-column:1;justify-self:start;margin-top:4px}.yr{grid-template-rows:56px auto}.yr b{font-size:12px;writing-mode:vertical-rl;transform:rotate(180deg);border-top:0;border-right:2px solid var(--ink);padding:0 3px 0 0;justify-self:center}.yr.none b{border-color:var(--line)}
  table{font-size:14.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.6em;margin-inline-start:-7em;color:var(--mute);font-size:13px;font-weight:400}.stack td:empty{display:none}.fig{height:240px}.country{grid-template-columns:1fr}.country>span{padding:0}}
+/* --- czarne tablice 1976 --- */
+.plwrap{display:grid;gap:14px;max-width:860px}
+.plate{background:#111;border:3px solid var(--ink);border-radius:8px;padding:8px 10px;box-shadow:inset 0 0 0 2px #111,0 1px 0 var(--line)}
+.plate input{font:700 clamp(26px,5vw,44px)/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.14em;text-align:center;text-transform:uppercase;color:#fff;background:transparent;border:0;min-height:62px;padding:4px 8px}
+.plate input::placeholder{color:#4d5663;letter-spacing:.14em}
+.plate input:focus{outline:3px solid var(--hl);outline-offset:2px;border-radius:4px}
+.plout:empty{display:none}
+.plout{background:var(--paper);border-top:4px solid var(--ink);padding:14px 16px 16px}
+.plout h3{font:700 clamp(21px,3vw,27px)/1.15 "Barlow Semi Condensed",sans-serif;margin:0 0 2px}
+.plout dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:10px 0 0}
+.plout dt{color:var(--mute);font-size:14.5px}
+.plout dd{margin:0;font-weight:600}
+.plout ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:3px}
+.plout li{font-size:15px;border-top:1px solid var(--line);padding-top:3px}
+.plout li b{font-weight:700}
+.plout .zak{color:var(--mute);font-size:13.5px;margin-left:6px}
+.plex{font:inherit;background:transparent;border:0;border-bottom:1px dashed currentColor;color:inherit;padding:0;cursor:pointer}
+@media(max-width:600px){.plout dl{grid-template-columns:1fr;gap:0 0}.plout dd{margin-bottom:8px}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent.replace(/ [▲▼]$/,'')||''}}).observe(document,{childList:true,subtree:true})</script><script data-goatcounter="https://ilekosztowal.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -188,6 +206,15 @@ dialog::backdrop{background:rgb(5 12 22/.75)}
       <p id="more" style="text-align:center;margin:12px 0 0"></p>
     </div>
   </div>
+</div></section>
+
+<section id="tablice"><div class="wrap">
+  <div class="head"><h2>Czarne tablice: skąd jest ta rejestracja?</h2><p class="note">Tablice wzoru 1976 (białe znaki na czarnym tle), wydawane do 2000 r. Wpisz numer, np. <button class="plex" data-plex="GKV 4901">GKV 4901</button> albo <button class="plex" data-plex="BPA 050S">BPA 050S</button>.</p></div>
+  <div class="plwrap">
+    <div class="plate"><input id="pl" type="search" inputmode="latin" autocomplete="off" spellcheck="false" placeholder="GKV 4901" aria-label="Numer tablicy wzoru 1976"></div>
+    <div id="plout" class="plout" aria-live="polite"></div>
+  </div>
+  <p class="note" style="margin-top:12px">Pierwsze dwie litery to jedno z 49 województw z lat 1975–1998, trzecia to seria. Dane o zakresach pochodzą z opracowań społeczności <a href="https://wptr.pl">wptr.pl</a> i bywają niepełne albo urwane w źródle. Tablice zielone to motorowery, żółte — tymczasowe i próbne; białe z eurobandem to już wzór 2000 i nie ma ich w tej bazie.</p>
 </div></section>
 </main>
 
@@ -400,6 +427,57 @@ route();
 /* licznik odwiedzin: widok modelu (#m-...) liczony jako osobna strona */
 (()=>{const send=()=>{if(!location.hash.startsWith('#m-'))return;const go=()=>window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:location.pathname+location.hash,title:document.title});if(window.goatcounter&&window.goatcounter.count)go();else setTimeout(go,1500)};
 addEventListener('hashchange',()=>setTimeout(send,300));if(location.hash.startsWith('#m-'))addEventListener('load',()=>setTimeout(send,300))})();
+</script>
+<script>
+/* --- czarne tablice wzoru 1976: wyszukiwarka numeru --- */
+(()=>{
+const inp=document.getElementById('pl'),out=document.getElementById('plout');if(!inp)return;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=(n,c)=>String(n).padStart(c,'0');
+let IDX=null,CACHE={},seq=0;
+const index=()=>IDX??=fetch('data/tablice/_index.json').then(r=>r.json()).catch(()=>({wyrozniki:{}}));
+const shard=p=>CACHE[p]??=fetch('data/tablice/'+p+'.json').then(r=>r.ok?r.json():{}).catch(()=>({}));
+const parse=v=>{const t=v.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  const m=t.match(/^([A-Z]{3})(\d{1,4})([A-Z])?$/);
+  if(m)return{kod:m[1],n:+m[2],suf:m[3]||'',c:m[3]?3:4};
+  const k=t.match(/^([A-Z]{2,3})$/);return k?{kod:k[1]}:null};
+const lata=e=>{const l=[];if(e.h)l.push(e.h);for(const z of e.l||[])l.push(z.replace(/^Zas[oó]b\s*/i,'zasób '));return l};
+async function show(){
+  const my=++seq,v=inp.value.trim();
+  if(!v){out.innerHTML='';return}
+  const q=parse(v);
+  if(!q){out.innerHTML='<p class="note">Wzór 1976 to trzy litery i cztery cyfry (WAJ 1234) albo trzy litery, trzy cyfry i litera (GDA 123A).</p>';return}
+  const ix=await index();if(my!==seq)return;
+  const woj=ix.wyrozniki?.[q.kod.slice(0,2)]||ix.wyrozniki?.[q.kod[0]];
+  if(q.kod.length<3||q.n===undefined){
+    out.innerHTML=woj?`<h3>${esc(q.kod)}…</h3><p class="note">Wyróżnik województwa <b>${esc(woj)}</b> (podział z lat 1975–1998). Dopisz trzecią literę i numer, żeby ustalić miejsce wydania.</p>`
+      :`<p class="note">Nie znam wyróżnika <b>${esc(q.kod)}</b> na liście województw 1975–1998.</p>`;return}
+  const data=await shard(q.kod.slice(0,2));if(my!==seq)return;
+  const e=data[q.kod];
+  const tytul=`<h3>${esc(q.kod)} ${esc(q.suf?pad(q.n,3)+q.suf:pad(q.n,4))}</h3>`;
+  if(!e){out.innerHTML=tytul+(woj
+    ?`<p class="note">Wyróżnik z województwa <b>${esc(woj)}</b>, ale nie ma go w opisanych zasobach — baza wptr.pl nie obejmuje każdej serii.</p>`
+    :`<p class="note">Nie znam tego wyróżnika. Wzór 1976 obejmuje tablice wydawane do 2000 r.</p>`);return}
+  let hits=(e.z||[]).filter(z=>z[2]===q.c&&(z[3]||'')===(q.suf||'')&&q.n>=z[0]&&q.n<=z[1]);
+  let inny='';
+  if(!hits.length){const alt=(e.z||[]).filter(z=>q.n>=z[0]&&q.n<=z[1]);
+    if(alt.length){hits=alt;inny=`Numer nie pasuje do formatu ${q.c===4?'czterocyfrowego':'trzycyfrowego z literą'} w tej serii — poniżej zakresy o innym formacie.`}}
+  const uniq=[],wid=new Set();
+  for(const z of hits){const k=z[4]+'|'+z[0]+'-'+z[1];if(wid.has(k))continue;wid.add(k);uniq.push(z)}
+  const L=lata(e);
+  const info=`<dl><dt>Województwo (1975–1998)</dt><dd>${esc(e.w)}${e.t?` <span class="note">— ${esc(e.t)}</span>`:''}</dd>`
+    +(L.length?`<dt>Lata wydawania serii</dt><dd>${esc(L.join(' · '))}</dd>`:'')+'</dl>';
+  if(!uniq.length){out.innerHTML=tytul+info+`<p class="note" style="margin-top:10px">Numer <b>${esc(pad(q.n,q.c))}${esc(q.suf)}</b> nie mieści się w żadnym opisanym zakresie serii ${esc(q.kod)}. Opracowania wptr.pl są miejscami niekompletne.</p>`;return}
+  const top=uniq[0],reszta=uniq.slice(1,6);
+  out.innerHTML=tytul
+    +`<p style="margin:6px 0 0"><span class="mark" style="font:700 clamp(19px,2.6vw,24px) 'Barlow Semi Condensed',sans-serif">${esc(top[4]||'miejsce nieopisane w źródle')}</span>`
+    +`<span class="zak">zakres ${esc(q.kod)} ${esc(pad(top[0],top[2]))}${esc(top[3])}–${esc(pad(top[1],top[2]))}${esc(top[3])}</span></p>`
+    +(inny?`<p class="note" style="margin-top:6px">${esc(inny)}</p>`:'')
+    +info
+    +(reszta.length?`<p class="note" style="margin-top:10px">Źródło podaje dla tego numeru także:</p><ul>${reszta.map(z=>`<li><b>${esc(z[4]||'bez opisu miejsca')}</b><span class="zak">${esc(pad(z[0],z[2]))}${esc(z[3])}–${esc(pad(z[1],z[2]))}${esc(z[3])}</span></li>`).join('')}</ul>`:'')}
+inp.addEventListener('input',show);
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-plex]');if(!b)return;inp.value=b.dataset.plex;show();inp.focus()});
+})();
 </script>
 </body>
 </html>
