@@ -1,0 +1,298 @@
+{
+ "zrodla": [
+  {
+   "id": "fiat-viamot-opcje-1998",
+   "tytul": "Fiat Auto Poland / Viamot Ltd., cennik opcji samochodow osobowych krajowych nr 1/1a/98",
+   "data": "1998-01-02",
+   "opis": "Cennik wyposazenia dodatkowego do Fiata 126 elx, Cinquecento i Seicento, obowiazujacy od 2 stycznia 1998 r. Przy kazdej opcji numer katalogowy; gwiazdka oznacza wyposazenie obowiazkowe. Dla 126 elx podano osobne ceny dla wersji dla niepelnosprawnych.",
+   "skany": [],
+   "uwagi": "TECH: ceny wydrukowane z przesunieciem o pol wiersza wzgledem opisow opcji; przypisanie sprawdzone przez policzenie pozycji i cen w kazdym bloku (5, 12 i 21 — zgodnie). Sam cennik nie zawiera cen samochodow, tylko opcje, dlatego wszystko trafilo do tabel wyposazenia."
+  }
+ ],
+ "ceny": [],
+ "wyposazenie": [
+  {
+   "id": "FV-1998-126elx",
+   "marka": "Fiat",
+   "model": "126",
+   "rok": 1998,
+   "zakres": "Cennik opcji — 126 elx",
+   "zrodloId": "fiat-viamot-opcje-1998",
+   "uwagi": "Gwiazdka przy numerze opcji = wyposazenie obowiazkowe. W nawiasie cena dla wersji dla niepelnosprawnych.",
+   "tabela": {
+    "kolumny": [
+     "Cena",
+     "Cena dla wersji dla niepelnosprawnych"
+    ],
+    "wiersze": [
+     {
+      "nazwa": "szyba tylna ogrzewana (dot. SX)",
+      "wartosci": [
+       "46,00 zl",
+       "42,00 zl"
+      ]
+     },
+     {
+      "nazwa": "szyby tylne uchylne (dot. SX)",
+      "wartosci": [
+       "54,00 zl",
+       "49,00 zl"
+      ]
+     },
+     {
+      "nazwa": "pasy przednie bezwladnosciowe (STD)",
+      "wartosci": [
+       "245,00 zl",
+       "216,00 zl"
+      ]
+     },
+     {
+      "nazwa": "fotele przednie rozkladane z zagl. (STD)",
+      "wartosci": [
+       "268,00 zl",
+       "232,00 zl"
+      ]
+     },
+     {
+      "nazwa": "fartuchy przeciwblotne przednie i tylne",
+      "wartosci": [
+       "30,00 zl",
+       "27,00 zl"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "FV-1998-cinquecento",
+   "marka": "Fiat",
+   "model": "Cinquecento",
+   "rok": 1998,
+   "zakres": "Cennik opcji — Cinquecento",
+   "zrodloId": "fiat-viamot-opcje-1998",
+   "uwagi": "Gwiazdka przy numerze opcji = wyposazenie obowiazkowe.",
+   "tabela": {
+    "kolumny": [
+     "Cena"
+    ],
+    "wiersze": [
+     {
+      "nazwa": "szyby atermiczne + szyby tylne uchylne + zegar cyfrowy (030+174+207)",
+      "wartosci": [
+       "414,00 zl"
+      ]
+     },
+     {
+      "nazwa": "elektryczny podnosnik szyb + elektryczna blokada drzwi (028+228); lacznie z 792",
+      "wartosci": [
+       "810,00 zl"
+      ]
+     },
+     {
+      "nazwa": "korektor ustawienia swiatel",
+      "wartosci": [
+       "163,00 zl"
+      ]
+     },
+     {
+      "nazwa": "4 glosniki + antena",
+      "wartosci": [
+       "241,00 zl"
+      ]
+     },
+     {
+      "nazwa": "reflektory halogenowe H4",
+      "wartosci": [
+       "78,00 zl"
+      ]
+     },
+     {
+      "nazwa": "wycieraczka szyby tylnej",
+      "wartosci": [
+       "179,00 zl"
+      ]
+     },
+     {
+      "nazwa": "opony 145/70 Stomil",
+      "wartosci": [
+       "44,00 zl"
+      ]
+     },
+     {
+      "nazwa": "dzielona tylna kanapa (195+182)",
+      "wartosci": [
+       "240,00 zl"
+      ]
+     },
+     {
+      "nazwa": "lakier metalizowany",
+      "wartosci": [
+       "512,00 zl"
+      ]
+     },
+     {
+      "nazwa": "pasy tylne bezwladnosciowe",
+      "wartosci": [
+       "120,00 zl"
+      ]
+     },
+     {
+      "nazwa": "dach otwierany (lacznie z 792)",
+      "wartosci": [
+       "810,00 zl"
+      ]
+     },
+     {
+      "nazwa": "wyposazenie inwalidzkie",
+      "wartosci": [
+       "3 405,00 zl"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "FV-1998-seicento",
+   "marka": "Fiat",
+   "model": "Seicento",
+   "rok": 1998,
+   "zakres": "Cennik opcji — Seicento",
+   "zrodloId": "fiat-viamot-opcje-1998",
+   "uwagi": "W nawiasach ograniczenia z cennika: ktorej wersji opcja dotyczy albo z czym sie wyklucza.",
+   "tabela": {
+    "kolumny": [
+     "Cena"
+    ],
+    "wiersze": [
+     {
+      "nazwa": "ABS",
+      "wartosci": [
+       "2 870,00 zl"
+      ]
+     },
+     {
+      "nazwa": "klimatyzator (dot. Sportinga)",
+      "wartosci": [
+       "3 500,00 zl"
+      ]
+     },
+     {
+      "nazwa": "szyby atermiczne (dot. S)",
+      "wartosci": [
+       "210,00 zl"
+      ]
+     },
+     {
+      "nazwa": "glosniki + antena",
+      "wartosci": [
+       "250,00 zl"
+      ]
+     },
+     {
+      "nazwa": "elektr. wspom. kierownicy (dostepne od 10.98; nie dot. S)",
+      "wartosci": [
+       "1 440,00 zl"
+      ]
+     },
+     {
+      "nazwa": "klucz elektroniczny - Fiat Code (dot. S)",
+      "wartosci": [
+       "260,00 zl"
+      ]
+     },
+     {
+      "nazwa": "szyby tylne uchylne",
+      "wartosci": [
+       "145,00 zl"
+      ]
+     },
+     {
+      "nazwa": "kanapa dzielona (nie dotyczy SX)",
+      "wartosci": [
+       "250,00 zl"
+      ]
+     },
+     {
+      "nazwa": "lakier metalizowany",
+      "wartosci": [
+       "520,00 zl"
+      ]
+     },
+     {
+      "nazwa": "tapicerka siedzen ze skory (dot. Sportinga)",
+      "wartosci": [
+       "2 670,00 zl"
+      ]
+     },
+     {
+      "nazwa": "autoalarm (wyklucza 399; lacznie z 228; nie dot. S)",
+      "wartosci": [
+       "1 230,00 zl"
+      ]
+     },
+     {
+      "nazwa": "elektryczna blokada drzwi (nie dot. Sportinga)",
+      "wartosci": [
+       "430,00 zl"
+      ]
+     },
+     {
+      "nazwa": "tylne pasy bezwladnosciowe (dot. S)",
+      "wartosci": [
+       "130,00 zl"
+      ]
+     },
+     {
+      "nazwa": "radioodtwarzacz z panelem + glosniki (wyklucza 082)",
+      "wartosci": [
+       "1 130,00 zl"
+      ]
+     },
+     {
+      "nazwa": "dach otwierany recznie (wyklucza 399)",
+      "wartosci": [
+       "820,00 zl"
+      ]
+     },
+     {
+      "nazwa": "dach otwierany elektrycznie (nie dot. S)",
+      "wartosci": [
+       "1 850,00 zl"
+      ]
+     },
+     {
+      "nazwa": "obrecze ze stopu + opony poszerzone (nie dot. Sportinga)",
+      "wartosci": [
+       "1 270,00 zl"
+      ]
+     },
+     {
+      "nazwa": "poduszka powietrzna kierowcy",
+      "wartosci": [
+       "1 230,00 zl"
+      ]
+     },
+     {
+      "nazwa": "poduszka pow. pasazera (lacznie z 500)",
+      "wartosci": [
+       "1 230,00 zl"
+      ]
+     },
+     {
+      "nazwa": "pakiet sportowy Abarth (dot. Sportinga): nakladki progow, spoiler tylny, obrecze ze stopow 14\", opony 175/50R14, wykonczenie wnetrza",
+      "wartosci": [
+       "2 350,00 zl"
+      ]
+     },
+     {
+      "nazwa": "przystosowanie do telefonu (nie dot. S)",
+      "wartosci": [
+       "260,00 zl"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "dane_techniczne": []
+}

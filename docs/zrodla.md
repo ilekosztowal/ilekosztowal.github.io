@@ -16,6 +16,8 @@ Skrót do wykrywania duplikatów. Pełne opisy i uwagi: dokument projektu Claude
 | Škoda Felicia, Auto-Wimar s.c. | 1998 | data/skoda-autowimar-1998.json | SW-1998- |
 | Fiat, Autosalony Posicz Lublin | 1998 | data/fiat-posicz-1998.json | FPL-1998- |
 | Opel, dealer Wotex Lublin, KONTYNGENT '98 | 1998 (do 31.03) | data/opel-wotex-1998.json | OW-1998- |
+| Renault, „Kontyngent 1998”, Auto Fus Warszawa | 1998 | data/renault-auto-fus-1998.json | AF-1998- |
+| Fiat Auto Poland / Viamot, cennik opcji nr 1/1a/98 | 1998 (od 2.01) | data/fiat-viamot-opcje-1998.json | FV-1998- |
 | Tabela gazetowa (tytuł nieznany), fragment Daewoo–Polonez | 1998 | data/tabela-1998-a.json | T98A- |
 | Samochody Świata 2000, s. 436–438 | 1999 (24.09) | data/samochody-swiata-2000.json | SW-1999- |
 | Samochody Świata 2001, s. 383–385 | 2000 | data/samochody-swiata-2001.json | SW-2000- |
