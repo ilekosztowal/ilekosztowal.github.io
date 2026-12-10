@@ -1,1 +1,27 @@
-{"skany": []}
+{
+ "skany": [
+  {
+   "fileId": "1mHETw4s2PD_ZqbPA7YcZxBQpbSfktNCC",
+   "nazwa": "892344778_29130084109974004_7473604838774063672_n.jpg",
+   "zrodloId": "auto-1994-mazda-121l",
+   "data": "2026-12-10",
+   "status": "wpisany"
+  },
+  {
+   "fileId": "1Gok8y6gfOJfwuXhWiXLs_UC7od6QEypZ",
+   "nazwa": "892344778_29130084109974004_7473604838774063672_n.jpg",
+   "zrodloId": "auto-1994-mazda-121l",
+   "data": "2026-12-10",
+   "status": "wpisany",
+   "uwaga": "ten sam skan w drugiej galezi Dysku (drugi komputer)"
+  },
+  {
+   "fileId": "1NYs366u7w2rI1oBPqhUIo0pzjzOl0haz",
+   "nazwa": "Bez nazwy.jpeg",
+   "zrodloId": "",
+   "data": "2026-12-10",
+   "status": "czeka-na-decyzje",
+   "uwaga": "Auto Bazar nr 47 (207), 20 XI 1994, s. 10 - ceny wywolawcze uzywanych aut z gieldy w Slomczynie, nie cennik nowych samochodow; czeka na decyzje Konrada"
+  }
+ ]
+}

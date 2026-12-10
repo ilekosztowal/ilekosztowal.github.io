@@ -6,6 +6,7 @@ Skrót do wykrywania duplikatów. Pełne opisy i uwagi: dokument projektu Claude
 | Źródło | Rok cen | Plik danych | Prefiks id |
 |---|---|---|---|
 | Ceny nowych samochodów w Polsce, Info-Ekspert, s. 238–241 | 1993 (lipiec) | data/info-ekspert-1993.json | IE-1993- |
+| „Mazda 121L”, prezentacja modelu, magazyn AUTO s. 17 | 1994 (2.07) | data/auto-1994-mazda-121.json | AM94- |
 | Auto Katalog 1997, s. 269–271 (Eurotax) | 1996 (1.09) | data/ak-1997.json | AK-1997- |
 | Cennik Polonez nr 2/97, Centrum Daewoo | 1997 (1.02) | data/cenniki-1997-1998.json | PL-1997- |
 | Fiat, PolinCar Nowy Sącz/Limanowa | 1997 (1.07) | data/fiat-polincar-1997.json | FP-1997- |
@@ -27,4 +28,4 @@ Skrót do wykrywania duplikatów. Pełne opisy i uwagi: dokument projektu Claude
 | Auto Świat Market nr 17/18, Ceny w salonach | 2003 (IV) | data/asm-2003-04.json | ASM-2003-04- |
 | Auto Moto 8/2003, auta 30–40 tys. PLN | 2003 (VII) | data/auto-moto-2003-08.json | AM-2003-08- |
 
-Luki: 1990–1992 i 1994–1995 — brak cenników.
+Luki: 1990–1992 i 1995 — brak cenników.

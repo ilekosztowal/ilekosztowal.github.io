@@ -1,0 +1,773 @@
+{
+ "zrodla": [
+  {
+   "id": "auto-1994-mazda-121l",
+   "tytul": "„Mazda 121L”, prezentacja modelu, magazyn AUTO, s. 17 (ceny na 2.07.1994)",
+   "data": "1994-07-02",
+   "opis": "Pełna prezentacja Mazdy 121L: cena podstawowa, wyposażenie seryjne, dane techniczne, osiągi, zużycie paliwa, ceny części zamiennych i koszty ubezpieczenia OC/AC (PZU i WARTA). Na końcu tabela „Mazda 121 i jej konkurenci” z cenami czterech aut w Polsce.",
+   "skany": [],
+   "uwagi": "TECH: ceny w starych złotych (pole cenaStareZl), w polu cena kwoty po denominacji. Z tabeli konkurentów pominięte Nissan Micra 1.0 LX (18 261 DM) i Opel Corsa 1.2i City (15 450 DM): ceny w markach niemieckich, a kursu na skanie nie ma. Nazwa magazynu odczytana ze stopki strony („AUTO 17”), numeru wydania na skanie nie widać."
+  }
+ ],
+ "ceny": [
+  {
+   "id": "AM94-001",
+   "rok": 1994,
+   "miesiac": 7,
+   "data": "1994-07-02",
+   "marka": "Mazda",
+   "model": "121",
+   "wersja": "L 1.1",
+   "typ": "osobowy",
+   "pojemnosc": 1139,
+   "cylindry": 4,
+   "moc": 56,
+   "mocKW": 41,
+   "bagaznik": 290,
+   "cena": 23500,
+   "cenaStareZl": 235000000,
+   "waluta": "PLN",
+   "rodzajCeny": "cena podstawowa, z cłem i VAT",
+   "zrodloId": "auto-1994-mazda-121l",
+   "uwagi": "Cena podstawowa 235 mln starych zł. Lakier metalizowany 3,5 mln zł dopłaty."
+  },
+  {
+   "id": "AM94-002",
+   "rok": 1994,
+   "miesiac": 7,
+   "data": "1994-07-02",
+   "marka": "Renault",
+   "model": "Clio",
+   "wersja": "1.2 RN",
+   "typ": "osobowy",
+   "pojemnosc": 1171,
+   "cylindry": 4,
+   "moc": 60,
+   "mocKW": 43,
+   "bagaznik": 265,
+   "cena": 24580,
+   "cenaStareZl": 245800000,
+   "waluta": "PLN",
+   "rodzajCeny": "kontyngent",
+   "zrodloId": "auto-1994-mazda-121l",
+   "uwagi": "Z tabeli porównawczej „Mazda 121 i jej konkurenci”. Cena kontyngentowa, model 3-drzwiowy."
+  }
+ ],
+ "wyposazenie": [
+  {
+   "id": "AM94-wyp-seryjne",
+   "marka": "Mazda",
+   "model": "121",
+   "rok": 1994,
+   "zakres": "Wyposażenie seryjne Mazdy 121L i dopłaty",
+   "zrodloId": "auto-1994-mazda-121l",
+   "uwagi": "Kropka przy pozycji = w wyposażeniu seryjnym. Ceny obowiązujące w Polsce.",
+   "tabela": {
+    "kolumny": [
+     "Pozycja",
+     "W cenie podstawowej"
+    ],
+    "wiersze": [
+     {
+      "nazwa": "Reflektory halogenowe",
+      "wartosci": [
+       "seryjnie"
+      ]
+     },
+     {
+      "nazwa": "Tylna lampa przeciwmgłowa",
+      "wartosci": [
+       "seryjnie"
+      ]
+     },
+     {
+      "nazwa": "Chlapacze",
+      "wartosci": [
+       "seryjnie"
+      ]
+     },
+     {
+      "nazwa": "Otwieranie wlewu paliwa od wewnątrz",
+      "wartosci": [
+       "seryjnie"
+      ]
+     },
+     {
+      "nazwa": "Spryskiwacze",
+      "wartosci": [
+       "seryjnie"
+      ]
+     },
+     {
+      "nazwa": "Lusterka drzwiowe",
+      "wartosci": [
+       "seryjnie"
+      ]
+     },
+     {
+      "nazwa": "Skuteczne wycieraczki",
+      "wartosci": [
+       "seryjnie"
+      ]
+     },
+     {
+      "nazwa": "Tylna szyba ogrzewana",
+      "wartosci": [
+       "seryjnie"
+      ]
+     },
+     {
+      "nazwa": "Włącznik świateł awaryjnych",
+      "wartosci": [
+       "seryjnie"
+      ]
+     },
+     {
+      "nazwa": "Licznik przebiegów dziennych",
+      "wartosci": [
+       "seryjnie"
+      ]
+     },
+     {
+      "nazwa": "Zapalniczka",
+      "wartosci": [
+       "seryjnie"
+      ]
+     },
+     {
+      "nazwa": "Ogrzewanie tylnych siedzeń",
+      "wartosci": [
+       "seryjnie"
+      ]
+     },
+     {
+      "nazwa": "Brzęczyk przypominający o włączonych światłach",
+      "wartosci": [
+       "seryjnie"
+      ]
+     },
+     {
+      "nazwa": "Mocowane do foteli dolne uchwyty pasów bezpieczeństwa (przód)",
+      "wartosci": [
+       "seryjnie"
+      ]
+     },
+     {
+      "nazwa": "Regulacja wysokości mocowania pasów bezpieczeństwa",
+      "wartosci": [
+       "seryjnie"
+      ]
+     },
+     {
+      "nazwa": "Wzmocnienia boczne drzwi",
+      "wartosci": [
+       "seryjnie"
+      ]
+     },
+     {
+      "nazwa": "System przeciwwłamaniowy",
+      "wartosci": [
+       "seryjnie"
+      ]
+     },
+     {
+      "nazwa": "Bezwładnościowe pasy bezpieczeństwa (tył)",
+      "wartosci": [
+       "seryjnie"
+      ]
+     },
+     {
+      "nazwa": "Lakier metalizowany",
+      "wartosci": [
+       "dopłata 3,5 mln zł (350 zł po denominacji)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "AM94-czesci",
+   "marka": "Mazda",
+   "model": "121",
+   "rok": 1994,
+   "zakres": "Ceny części zamiennych (stan na 2.07.1994)",
+   "zrodloId": "auto-1994-mazda-121l",
+   "uwagi": "Ceny w starych złotych, obowiązujące w Polsce. W nawiasie kwota po denominacji.",
+   "tabela": {
+    "kolumny": [
+     "Część",
+     "Cena (stare zł)",
+     "Po denominacji (zł)"
+    ],
+    "wiersze": [
+     {
+      "nazwa": "Kpl. piór wycieraczek",
+      "wartosci": [
+       "585 000",
+       "58,50"
+      ]
+     },
+     {
+      "nazwa": "Kpl. świec zapłonowych",
+      "wartosci": [
+       "360 000",
+       "36,00"
+      ]
+     },
+     {
+      "nazwa": "Filtr paliwa",
+      "wartosci": [
+       "1 186 000",
+       "118,60"
+      ]
+     },
+     {
+      "nazwa": "Filtr powietrza",
+      "wartosci": [
+       "560 000",
+       "56,00"
+      ]
+     },
+     {
+      "nazwa": "Filtr oleju",
+      "wartosci": [
+       "217 000",
+       "21,70"
+      ]
+     },
+     {
+      "nazwa": "Kpl. tarcz hamulcowych przednich",
+      "wartosci": [
+       "3 472 000",
+       "347,20"
+      ]
+     },
+     {
+      "nazwa": "Kpl. okładzin hamulcowych przednich",
+      "wartosci": [
+       "1 979 000",
+       "197,90"
+      ]
+     },
+     {
+      "nazwa": "Kpl. bębnów hamulcowych tylnych",
+      "wartosci": [
+       "5 520 000",
+       "552,00"
+      ]
+     },
+     {
+      "nazwa": "Kpl. okładzin hamulcowych tylnych",
+      "wartosci": [
+       "838 000",
+       "83,80"
+      ]
+     },
+     {
+      "nazwa": "Kpl. amortyzatorów",
+      "wartosci": [
+       "9 358 000",
+       "935,80"
+      ]
+     },
+     {
+      "nazwa": "Sprzęgło kpl.",
+      "wartosci": [
+       "3 262 000",
+       "326,20"
+      ]
+     },
+     {
+      "nazwa": "Układ wydechowy",
+      "wartosci": [
+       "14 260 000",
+       "1 426,00"
+      ]
+     },
+     {
+      "nazwa": "Katalizator",
+      "wartosci": [
+       "18 930 000",
+       "1 893,00"
+      ]
+     },
+     {
+      "nazwa": "Alternator",
+      "wartosci": [
+       "10 385 000",
+       "1 038,50"
+      ]
+     },
+     {
+      "nazwa": "Rozrusznik",
+      "wartosci": [
+       "5 995 000",
+       "599,50"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "AM94-ubezp",
+   "marka": "Mazda",
+   "model": "121",
+   "rok": 1994,
+   "zakres": "Przybliżone koszty ubezpieczenia OC i AC",
+   "zrodloId": "auto-1994-mazda-121l",
+   "uwagi": "Składki liczone od ceny obowiązującej w Polsce (z cłem i VAT), 235 mln zł. Uwzględniono zniżkę za 5 lat bezszkodowej jazdy; samochód z 1994 r., wyposażony we wszystkie wymagane urządzenia zabezpieczające. Dane z 1. połowy lipca. Ubezpieczenie w Warcie ważne na terytorium Polski i Europy. Kwoty w starych złotych.",
+   "tabela": {
+    "kolumny": [
+     "Pozycja",
+     "PZU",
+     "WARTA"
+    ],
+    "wiersze": [
+     {
+      "nazwa": "AC za okres 1994.08.01–1995.07.31",
+      "wartosci": [
+       "10 421 000",
+       "14 526 000"
+      ]
+     },
+     {
+      "nazwa": "AC I rata",
+      "wartosci": [
+       "4 417 000",
+       "6 972 000"
+      ]
+     },
+     {
+      "nazwa": "AC II rata",
+      "wartosci": [
+       "4 417 000",
+       "3 486 000"
+      ]
+     },
+     {
+      "nazwa": "AC III i IV rata",
+      "wartosci": [
+       "po 1 472 000",
+       "po 3 486 000"
+      ]
+     },
+     {
+      "nazwa": "OC za okres 1994.08.01–12.31",
+      "wartosci": [
+       "345 000",
+       "521 000"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "dane_techniczne": [
+  {
+   "id": "AM94-dt-mazda",
+   "marka": "Mazda",
+   "model": "121",
+   "rok": 1994,
+   "zakres": "Dane techniczne, osiągi i zużycie paliwa Mazdy 121L",
+   "zrodloId": "auto-1994-mazda-121l",
+   "uwagi": "Zużycie paliwa — dane fabryczne.",
+   "tabela": {
+    "kolumny": [
+     "Parametr",
+     "Wartość"
+    ],
+    "wiersze": [
+     {
+      "nazwa": "Silnik",
+      "wartosci": [
+       "rzędowy typ B1, czterocylindrowy, chłodzony cieczą, poprzecznie z przodu"
+      ]
+     },
+     {
+      "nazwa": "Rozrząd",
+      "wartosci": [
+       "wałek w głowicy, napęd paskiem zębatym, 2 zawory na cylinder"
+      ]
+     },
+     {
+      "nazwa": "Zasilanie",
+      "wartosci": [
+       "gaźnik dwugardzielowy, katalizator"
+      ]
+     },
+     {
+      "nazwa": "Pojemność skokowa",
+      "wartosci": [
+       "1139 cm³"
+      ]
+     },
+     {
+      "nazwa": "Średnica cylindra x skok tłoka",
+      "wartosci": [
+       "68 x 78,4 mm"
+      ]
+     },
+     {
+      "nazwa": "Stopień sprężania",
+      "wartosci": [
+       "9,4"
+      ]
+     },
+     {
+      "nazwa": "Moc maksymalna",
+      "wartosci": [
+       "41 kW (56 KM) przy 5600 obr/min"
+      ]
+     },
+     {
+      "nazwa": "Maksymalny moment obrotowy",
+      "wartosci": [
+       "88 Nm przy 3600 obr/min"
+      ]
+     },
+     {
+      "nazwa": "Wał korbowy",
+      "wartosci": [
+       "łożyskowany na 5 podporach"
+      ]
+     },
+     {
+      "nazwa": "Napęd",
+      "wartosci": [
+       "na przednie koła, pięciobiegowa skrzynia biegów"
+      ]
+     },
+     {
+      "nazwa": "Przełożenia",
+      "wartosci": [
+       "I 3,454; II 1,994; III 1,275; IV 0,914; V 0,692; wsteczny 3,583"
+      ]
+     },
+     {
+      "nazwa": "Przełożenie przekładni głównej",
+      "wartosci": [
+       "4,375"
+      ]
+     },
+     {
+      "nazwa": "Zawieszenie przednie",
+      "wartosci": [
+       "niezależne, kolumny McPhersona, dolne wahacze, stabilizator"
+      ]
+     },
+     {
+      "nazwa": "Zawieszenie tylne",
+      "wartosci": [
+       "dwa wahacze wleczone, sprężyny śrubowe, amortyzatory, belka skrętna, stabilizator"
+      ]
+     },
+     {
+      "nazwa": "Układ kierowniczy",
+      "wartosci": [
+       "przekładnia zębatkowa, 4,1 obrotu od oporu do oporu"
+      ]
+     },
+     {
+      "nazwa": "Hamulce",
+      "wartosci": [
+       "dwuobwodowy hydrauliczny; tarczowe z przodu, bębnowe z tyłu"
+      ]
+     },
+     {
+      "nazwa": "Koła",
+      "wartosci": [
+       "4,5 J x 13"
+      ]
+     },
+     {
+      "nazwa": "Pojemność układu olejowego",
+      "wartosci": [
+       "3,4 l"
+      ]
+     },
+     {
+      "nazwa": "Pojemność układu chłodzenia",
+      "wartosci": [
+       "5 l"
+      ]
+     },
+     {
+      "nazwa": "Akumulator",
+      "wartosci": [
+       "12 V 33 Ah"
+      ]
+     },
+     {
+      "nazwa": "Współczynnik oporu powietrza Cx",
+      "wartosci": [
+       "0,36"
+      ]
+     },
+     {
+      "nazwa": "Koło skrętu w prawo/w lewo",
+      "wartosci": [
+       "9,4 / 9,4 m"
+      ]
+     },
+     {
+      "nazwa": "Pojemność zbiornika paliwa",
+      "wartosci": [
+       "43 l"
+      ]
+     },
+     {
+      "nazwa": "Ciężar własny",
+      "wartosci": [
+       "835 kg"
+      ]
+     },
+     {
+      "nazwa": "Dopuszczalna masa całkowita",
+      "wartosci": [
+       "1300 kg"
+      ]
+     },
+     {
+      "nazwa": "Bagażnik",
+      "wartosci": [
+       "290 l"
+      ]
+     },
+     {
+      "nazwa": "Długość",
+      "wartosci": [
+       "3800 mm"
+      ]
+     },
+     {
+      "nazwa": "Szerokość",
+      "wartosci": [
+       "1655 mm"
+      ]
+     },
+     {
+      "nazwa": "Wysokość",
+      "wartosci": [
+       "1470 mm"
+      ]
+     },
+     {
+      "nazwa": "Rozstaw osi",
+      "wartosci": [
+       "2390 mm"
+      ]
+     },
+     {
+      "nazwa": "Rozstaw kół z przodu/z tyłu",
+      "wartosci": [
+       "1420 / 1400 mm"
+      ]
+     },
+     {
+      "nazwa": "Szerokość wnętrza z przodu/z tyłu",
+      "wartosci": [
+       "1290 / 1290 mm"
+      ]
+     },
+     {
+      "nazwa": "Wysokość wnętrza przód/tył",
+      "wartosci": [
+       "1003 / 956 mm"
+      ]
+     },
+     {
+      "nazwa": "Wymiar przegięcia przód/tył",
+      "wartosci": [
+       "1018 / 874 mm"
+      ]
+     },
+     {
+      "nazwa": "Przyspieszenie 0–100 km/h",
+      "wartosci": [
+       "15,2 s"
+      ]
+     },
+     {
+      "nazwa": "Prędkość maksymalna",
+      "wartosci": [
+       "150 km/h"
+      ]
+     },
+     {
+      "nazwa": "Zużycie paliwa przy 90 km/h",
+      "wartosci": [
+       "5,2 l/100 km"
+      ]
+     },
+     {
+      "nazwa": "Zużycie paliwa przy 120 km/h",
+      "wartosci": [
+       "7,1 l/100 km"
+      ]
+     },
+     {
+      "nazwa": "Zużycie paliwa w ruchu miejskim",
+      "wartosci": [
+       "7,6 l/100 km"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "AM94-dt-konkurenci",
+   "marka": "Mazda",
+   "model": "121",
+   "rok": 1994,
+   "zakres": "Mazda 121 i jej konkurenci — porównanie",
+   "zrodloId": "auto-1994-mazda-121l",
+   "uwagi": "Dane fabryczne. Stan cen na 2.07.1994. Dla Nissana Micry i Renault Clio podano model 3-drzwiowy. TECH: ceny Micry i Corsy w markach niemieckich przepisane tak, jak w źródle — bez przeliczenia na złote, bo kursu na skanie nie ma. TECH: rozstaw osi Mazdy w tabeli porównawczej (2380 mm) różni się od rysunku na tej samej stronie (2390 mm) — obie wartości przepisane tak, jak w druku.",
+   "tabela": {
+    "kolumny": [
+     "Parametr",
+     "Mazda 121 1.1",
+     "Nissan Micra 1.0 LX",
+     "Opel Corsa 1.2i City",
+     "Renault Clio 1.2 RN"
+    ],
+    "wiersze": [
+     {
+      "nazwa": "Pojemność (cm³)",
+      "wartosci": [
+       "1139",
+       "998",
+       "1195",
+       "1171"
+      ]
+     },
+     {
+      "nazwa": "Moc silnika kW (KM)",
+      "wartosci": [
+       "41 (56)",
+       "40 (55)",
+       "33 (45)",
+       "43 (60)"
+      ]
+     },
+     {
+      "nazwa": "przy obrotach (1/min)",
+      "wartosci": [
+       "5600",
+       "6000",
+       "4600",
+       "6000"
+      ]
+     },
+     {
+      "nazwa": "Maks. moment obrotowy (Nm)",
+      "wartosci": [
+       "88",
+       "79",
+       "88",
+       "85"
+      ]
+     },
+     {
+      "nazwa": "przy obrotach (1/min)",
+      "wartosci": [
+       "3600",
+       "4000",
+       "2800",
+       "3500"
+      ]
+     },
+     {
+      "nazwa": "0–100 km/h (s)",
+      "wartosci": [
+       "15,2",
+       "16,4",
+       "20,0",
+       "15,2"
+      ]
+     },
+     {
+      "nazwa": "Prędkość maksymalna (km/h)",
+      "wartosci": [
+       "150",
+       "156",
+       "145",
+       "155"
+      ]
+     },
+     {
+      "nazwa": "Pojemność bagażnika (l)",
+      "wartosci": [
+       "290/–",
+       "206/960",
+       "260/650",
+       "265/1055"
+      ]
+     },
+     {
+      "nazwa": "Długość (mm)",
+      "wartosci": [
+       "3800",
+       "3695",
+       "3729",
+       "3716"
+      ]
+     },
+     {
+      "nazwa": "Szerokość (mm)",
+      "wartosci": [
+       "1655",
+       "1585",
+       "1608",
+       "1630"
+      ]
+     },
+     {
+      "nazwa": "Wysokość (mm)",
+      "wartosci": [
+       "1470",
+       "1430",
+       "1420",
+       "1423"
+      ]
+     },
+     {
+      "nazwa": "Rozstaw osi (mm)",
+      "wartosci": [
+       "2380",
+       "2360",
+       "2443",
+       "2347"
+      ]
+     },
+     {
+      "nazwa": "Ciężar własny (kg)",
+      "wartosci": [
+       "895",
+       "775",
+       "835",
+       "850"
+      ]
+     },
+     {
+      "nazwa": "Średnie zużycie paliwa (l/100 km)",
+      "wartosci": [
+       "6,6",
+       "5,8",
+       "5,9",
+       "6,1"
+      ]
+     },
+     {
+      "nazwa": "Ceny w Polsce",
+      "wartosci": [
+       "235 mln zł (z cłem i VAT)",
+       "18 261 DM (kontyngent)",
+       "15 450 DM (kontyngent)",
+       "245,8 mln zł (kontyngent)"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
