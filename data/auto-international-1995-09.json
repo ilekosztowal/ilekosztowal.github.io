@@ -1,0 +1,186 @@
+{
+ "zrodla": [
+  {
+   "id": "auto-international-1995-09-fiat-uno",
+   "tytul": "Test Fiata Uno 1.4 i.e., „Auto International” 9/1995, s. 23",
+   "data": "1995-09",
+   "opis": "Test drogowy Fiata Uno 1.4 i.e. (tekst i zdjęcia: Tomasz Jaźwiński) z ramką danych technicznych i ceną.",
+   "skany": [],
+   "uwagi": "TECH: na skanie tylko s. 23 artykułu. Data ceny wg numeru pisma (9/1995)."
+  }
+ ],
+ "ceny": [
+  {
+   "id": "AI-1995-09-001",
+   "rok": 1995,
+   "miesiac": 9,
+   "data": "1995-09",
+   "marka": "Fiat",
+   "model": "Uno",
+   "wersja": "1.4 i.e. 5d",
+   "typ": "osobowy",
+   "pojemnosc": 1372,
+   "cylindry": 4,
+   "moc": 69,
+   "mocKW": 51,
+   "nadwozie": "hatch. 5",
+   "bagaznik": 271,
+   "cena": 22299,
+   "waluta": "PLN",
+   "rodzajCeny": "cena podana w teście",
+   "zrodloId": "auto-international-1995-09-fiat-uno"
+  }
+ ],
+ "wyposazenie": [],
+ "dane_techniczne": [
+  {
+   "id": "AI-1995-09-dt-uno",
+   "marka": "Fiat",
+   "model": "Uno",
+   "rok": 1995,
+   "zakres": "Dane techniczne i osiągi Fiata Uno 1.4 i.e.",
+   "zrodloId": "auto-international-1995-09-fiat-uno",
+   "uwagi": "Osiągi i zużycie paliwa: dane producenta.",
+   "tabela": {
+    "kolumny": [
+     "Parametr",
+     "Wartość"
+    ],
+    "wiersze": [
+     {
+      "nazwa": "Nadwozie",
+      "wartosci": [
+       "pięciomiejscowy, pięciodrzwiowy hatchback"
+      ]
+     },
+     {
+      "nazwa": "Długość",
+      "wartosci": [
+       "3689 mm"
+      ]
+     },
+     {
+      "nazwa": "Szerokość",
+      "wartosci": [
+       "1558 mm"
+      ]
+     },
+     {
+      "nazwa": "Wysokość",
+      "wartosci": [
+       "1425 mm"
+      ]
+     },
+     {
+      "nazwa": "Rozstaw osi",
+      "wartosci": [
+       "2362 mm"
+      ]
+     },
+     {
+      "nazwa": "Ciężar własny",
+      "wartosci": [
+       "810–870 kg"
+      ]
+     },
+     {
+      "nazwa": "Dopuszczalna masa całkowita",
+      "wartosci": [
+       "1215 kg"
+      ]
+     },
+     {
+      "nazwa": "Bagażnik",
+      "wartosci": [
+       "271 l, po złożeniu kanapy 968 l"
+      ]
+     },
+     {
+      "nazwa": "Pojemność zbiornika paliwa",
+      "wartosci": [
+       "40 l"
+      ]
+     },
+     {
+      "nazwa": "Zawieszenie przednie",
+      "wartosci": [
+       "niezależne, kolumny McPhersona, wahacze poprzeczne, stabilizator"
+      ]
+     },
+     {
+      "nazwa": "Zawieszenie tylne",
+      "wartosci": [
+       "zespolona oś skrętna, sprężyny śrubowe"
+      ]
+     },
+     {
+      "nazwa": "Opony",
+      "wartosci": [
+       "155/70 R 13 S"
+      ]
+     },
+     {
+      "nazwa": "Silnik",
+      "wartosci": [
+       "rzędowy, czterocylindrowy"
+      ]
+     },
+     {
+      "nazwa": "Pojemność skokowa",
+      "wartosci": [
+       "1372 cm³"
+      ]
+     },
+     {
+      "nazwa": "Moc maksymalna",
+      "wartosci": [
+       "51 kW (69 KM) przy 6000 obr/min"
+      ]
+     },
+     {
+      "nazwa": "Maksymalny moment obrotowy",
+      "wartosci": [
+       "106 Nm przy 3000 obr/min"
+      ]
+     },
+     {
+      "nazwa": "Napęd",
+      "wartosci": [
+       "przedni, pięciobiegowa przekładnia manualna"
+      ]
+     },
+     {
+      "nazwa": "Przyspieszenie 0–100 km/h",
+      "wartosci": [
+       "12,4 s"
+      ]
+     },
+     {
+      "nazwa": "Prędkość maksymalna",
+      "wartosci": [
+       "165 km/h"
+      ]
+     },
+     {
+      "nazwa": "Zużycie paliwa przy 90 km/h",
+      "wartosci": [
+       "5,6 l/100 km"
+      ]
+     },
+     {
+      "nazwa": "Zużycie paliwa przy 120 km/h",
+      "wartosci": [
+       "7,2 l/100 km"
+      ]
+     },
+     {
+      "nazwa": "Zużycie paliwa w ruchu miejskim",
+      "wartosci": [
+       "9,4 l/100 km"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
