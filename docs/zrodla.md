@@ -25,6 +25,7 @@ Skrót do wykrywania duplikatów. Pełne opisy i uwagi: dokument projektu Claude
 | Auto Świat Katalog Nowości 2001 (Nissan Primera) | 2001 | data/ask-nowosci-2001.json | ASK-2001- |
 | Auto Świat nr 34, test Audi allroad 2.5 TDI, s. 26 | 2001 | data/audi-allroad-as-nr34-2001.json | AST34-2001- |
 | Auto Świat Katalog Testy 2001, s. 94 (Peugeot 206 S16) | 2001 | data/as-katalog-testy-2001.json | KT-2001- |
+| Artykuł prasowy „Czas premier” (tytuł pisma nieznany) | 2001 | data/prasa-czas-premier-2001.json | PR-2001- |
 | Cennik Daewoo-FSO | 2001 (8.10) | data/daewoo-fso-2001.json | DF-2001-10- |
 | Auto Świat Katalog Nowości 2002 (wiele stron) | 2002 | data/ask-nowosci-2002.json | ASK-2002- |
 | Auto Świat Market nr 17/18, Ceny w salonach | 2003 (IV) | data/asm-2003-04.json | ASM-2003-04- |

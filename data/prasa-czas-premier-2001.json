@@ -1,0 +1,350 @@
+{
+ "zrodla": [
+  {
+   "id": "prasa-czas-premier-2001",
+   "tytul": "„Czas premier” – zestawienie nowych kompaktów (artykuł prasowy, autor PB)",
+   "data": "2001",
+   "opis": "Porównanie cen i wyposażenia: Fiat Stilo, Honda Civic, Peugeot 307, Toyota Corolla.",
+   "skany": [],
+   "uwagi": "TECH: rok ustalony z treści artykułu („nadchodzący 2002 rok”); na skanie brak daty i tytułu pisma. Dół tabeli i przypisy poza skanem."
+  }
+ ],
+ "ceny": [
+  {
+   "id": "PR-2001-001",
+   "rok": 2001,
+   "data": "2001",
+   "marka": "Fiat",
+   "model": "Stilo",
+   "wersja": "1.2 Active 5d",
+   "typ": "osobowy",
+   "nadwozie": "hatch. 5",
+   "wyposazenie": {
+    "poduszki": "kier./pas./boczne",
+    "abs": "+",
+    "centralnyZamek": "+",
+    "elSzyby": "przód"
+   },
+   "rodzajCeny": "cena podstawowa",
+   "uwagi": "Informacje o modelu według artykułu nie były jeszcze oficjalne.",
+   "cena": 54100,
+   "waluta": "PLN",
+   "zrodloId": "prasa-czas-premier-2001"
+  },
+  {
+   "id": "PR-2001-002",
+   "rok": 2001,
+   "data": "2001",
+   "marka": "Honda",
+   "model": "Civic",
+   "wersja": "1.4 S 5d",
+   "typ": "osobowy",
+   "pojemnosc": "1.4 l",
+   "moc": 90,
+   "nadwozie": "hatch. 5",
+   "wyposazenie": {
+    "poduszki": "kier./pas.",
+    "abs": "+",
+    "centralnyZamek": "+",
+    "elSzyby": "przód"
+   },
+   "rodzajCeny": "cena podstawowa",
+   "cena": 51900,
+   "waluta": "PLN",
+   "zrodloId": "prasa-czas-premier-2001"
+  },
+  {
+   "id": "PR-2001-003",
+   "rok": 2001,
+   "data": "2001",
+   "marka": "Peugeot",
+   "model": "307",
+   "wersja": "1.4 XS 5d",
+   "typ": "osobowy",
+   "pojemnosc": "1.4 l",
+   "moc": 75,
+   "nadwozie": "hatch. 5",
+   "wyposazenie": {
+    "poduszki": "kier./pas./boczne",
+    "abs": "+",
+    "centralnyZamek": "+",
+    "elSzyby": "przód"
+   },
+   "rodzajCeny": "cena podstawowa",
+   "cena": 50000,
+   "waluta": "PLN",
+   "zrodloId": "prasa-czas-premier-2001"
+  },
+  {
+   "id": "PR-2001-004",
+   "rok": 2001,
+   "data": "2001",
+   "marka": "Toyota",
+   "model": "Corolla",
+   "wersja": "1.4 Terra 5d",
+   "typ": "osobowy",
+   "pojemnosc": "1.4 l",
+   "moc": 97,
+   "nadwozie": "hatch. 5",
+   "wyposazenie": {
+    "poduszki": "kier./pas.",
+    "abs": "+",
+    "centralnyZamek": "+",
+    "elSzyby": "przód"
+   },
+   "rodzajCeny": "cena podstawowa",
+   "cena": 52150,
+   "waluta": "PLN",
+   "zrodloId": "prasa-czas-premier-2001"
+  },
+  {
+   "id": "PR-2001-005",
+   "rok": 2001,
+   "data": "2001",
+   "marka": "Toyota",
+   "model": "Corolla",
+   "wersja": "Terra 3d",
+   "typ": "osobowy",
+   "nadwozie": "hatch. 3",
+   "rodzajCeny": "cena z podpisu pod zdjęciem",
+   "cena": 49750,
+   "waluta": "PLN",
+   "zrodloId": "prasa-czas-premier-2001"
+  }
+ ],
+ "wyposazenie": [
+  {
+   "id": "PR-2001-wyp-1",
+   "marka": "Fiat",
+   "model": "Stilo",
+   "rok": 2001,
+   "zakres": "Wyposażenie (S – seryjne, N – niedostępne w standardzie)",
+   "zrodloId": "prasa-czas-premier-2001",
+   "tabela": {
+    "kolumny": [
+     "Wyposażenie",
+     "Fiat Stilo 1.2 Active 5d"
+    ],
+    "wiersze": [
+     {
+      "nazwa": "ABS/ASR/ESP",
+      "wartosci": [
+       "S/S/N"
+      ]
+     },
+     {
+      "nazwa": "Airbag kierowcy/pasażera",
+      "wartosci": [
+       "S/S"
+      ]
+     },
+     {
+      "nazwa": "Boczne poduszki powietrzne",
+      "wartosci": [
+       "S"
+      ]
+     },
+     {
+      "nazwa": "Kurtyny powietrzne",
+      "wartosci": [
+       "S"
+      ]
+     },
+     {
+      "nazwa": "Centralny zamek",
+      "wartosci": [
+       "S"
+      ]
+     },
+     {
+      "nazwa": "El. regulacja lusterek",
+      "wartosci": [
+       "S"
+      ]
+     },
+     {
+      "nazwa": "El. sterowanie szyb przód",
+      "wartosci": [
+       "S"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "PR-2001-wyp-2",
+   "marka": "Honda",
+   "model": "Civic",
+   "rok": 2001,
+   "zakres": "Wyposażenie (S – seryjne, N – niedostępne w standardzie)",
+   "zrodloId": "prasa-czas-premier-2001",
+   "tabela": {
+    "kolumny": [
+     "Wyposażenie",
+     "Honda Civic 1.4 S 5d"
+    ],
+    "wiersze": [
+     {
+      "nazwa": "ABS/ASR/ESP",
+      "wartosci": [
+       "S/N/N"
+      ]
+     },
+     {
+      "nazwa": "Airbag kierowcy/pasażera",
+      "wartosci": [
+       "S/S"
+      ]
+     },
+     {
+      "nazwa": "Boczne poduszki powietrzne",
+      "wartosci": [
+       "N"
+      ]
+     },
+     {
+      "nazwa": "Kurtyny powietrzne",
+      "wartosci": [
+       "N"
+      ]
+     },
+     {
+      "nazwa": "Centralny zamek",
+      "wartosci": [
+       "S"
+      ]
+     },
+     {
+      "nazwa": "El. regulacja lusterek",
+      "wartosci": [
+       "N"
+      ]
+     },
+     {
+      "nazwa": "El. sterowanie szyb przód",
+      "wartosci": [
+       "S"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "PR-2001-wyp-3",
+   "marka": "Peugeot",
+   "model": "307",
+   "rok": 2001,
+   "zakres": "Wyposażenie (S – seryjne, N – niedostępne w standardzie)",
+   "zrodloId": "prasa-czas-premier-2001",
+   "tabela": {
+    "kolumny": [
+     "Wyposażenie",
+     "Peugeot 307 1.4 XS 5d"
+    ],
+    "wiersze": [
+     {
+      "nazwa": "ABS/ASR/ESP",
+      "wartosci": [
+       "S/N/N"
+      ]
+     },
+     {
+      "nazwa": "Airbag kierowcy/pasażera",
+      "wartosci": [
+       "S/S"
+      ]
+     },
+     {
+      "nazwa": "Boczne poduszki powietrzne",
+      "wartosci": [
+       "S"
+      ]
+     },
+     {
+      "nazwa": "Kurtyny powietrzne",
+      "wartosci": [
+       "S"
+      ]
+     },
+     {
+      "nazwa": "Centralny zamek",
+      "wartosci": [
+       "S"
+      ]
+     },
+     {
+      "nazwa": "El. regulacja lusterek",
+      "wartosci": [
+       "S"
+      ]
+     },
+     {
+      "nazwa": "El. sterowanie szyb przód",
+      "wartosci": [
+       "S"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "PR-2001-wyp-4",
+   "marka": "Toyota",
+   "model": "Corolla",
+   "rok": 2001,
+   "zakres": "Wyposażenie (S – seryjne, N – niedostępne w standardzie)",
+   "zrodloId": "prasa-czas-premier-2001",
+   "tabela": {
+    "kolumny": [
+     "Wyposażenie",
+     "Toyota Corolla 1.4 Terra 5d"
+    ],
+    "wiersze": [
+     {
+      "nazwa": "ABS/ASR/ESP",
+      "wartosci": [
+       "S/N/N"
+      ]
+     },
+     {
+      "nazwa": "Airbag kierowcy/pasażera",
+      "wartosci": [
+       "S/S"
+      ]
+     },
+     {
+      "nazwa": "Boczne poduszki powietrzne",
+      "wartosci": [
+       "N"
+      ]
+     },
+     {
+      "nazwa": "Kurtyny powietrzne",
+      "wartosci": [
+       "N"
+      ]
+     },
+     {
+      "nazwa": "Centralny zamek",
+      "wartosci": [
+       "S"
+      ]
+     },
+     {
+      "nazwa": "El. regulacja lusterek",
+      "wartosci": [
+       "S"
+      ]
+     },
+     {
+      "nazwa": "El. sterowanie szyb przód",
+      "wartosci": [
+       "S"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "dane_techniczne": []
+}
