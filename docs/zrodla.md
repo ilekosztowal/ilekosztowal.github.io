@@ -33,3 +33,4 @@ Skrót do wykrywania duplikatów. Pełne opisy i uwagi: dokument projektu Claude
 
 Luki: 1990–1992 i 1995 — brak cenników.
 - „Auto Motor i Sport” 1/1999, s. 23, test Alfy Romeo 166 2.0 Twin Spark: 1 wersja, 111 460 zł + dopłaty i dane techniczne — data/ams-test-1999-01.json, AMS-1999-01-. Ceny przeliczone w piśmie z ITL (100 ITL = 0,2107 PLN). Pominięto oceny punktowe, hałas i cenę OC.
+- „Auto Świat” nr 34/1996 (21.08), s. 20–21, test Fiata Cinquecento Sporting 1100: 1 wersja, 23 800 zł + wyposażenie i dane techniczne — data/auto-swiat-1996-34.json, AS34-1996-.
